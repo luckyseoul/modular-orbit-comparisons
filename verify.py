@@ -65,15 +65,19 @@ def check_fourier_identity(scores, prime):
         order *= prime
 
 
-def check_ternary_dot_products(scores):
+def check_flat_dot_products(scores, prime):
     period = len(scores)
     doubled = scores + scores
     for shift in range(period):
         shifted = doubled[shift : shift + period]
         observed = sum(a * b for a, b in zip(scores, shifted))
-        expected = period * (period - 1) // 3 if shift == 0 else -(period // 3)
+        expected = period * (period - 1) // prime if shift == 0 else -(period // prime)
         if observed != expected:
             raise ArithmeticError(f"shift {shift}: dot product {observed}, expected {expected}")
+
+
+def check_ternary_dot_products(scores):
+    check_flat_dot_products(scores, 3)
 
 
 def verify_case(prime, exponent):

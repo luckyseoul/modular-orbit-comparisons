@@ -1,0 +1,81 @@
+# Which cycle lengths admit flat rise–fall scores?
+
+For a cyclic ordering of $N\ge2$ distinct real numbers $x_j$, put
+
+$$
+S_x(k)=\sum_{j\bmod N}\operatorname{sgn}(x_{j+k}-x_j).
+$$
+
+Call a score **flat** if all its nonzero Fourier frequencies have the same strictly positive magnitude. We use the unnormalized Fourier transform with positive exponential. Replacing each entry by its rank preserves every comparison.
+
+**Theorem.** A flat ordering exists exactly when $N=p^m$ for a prime $p\equiv3\pmod4$ and $m\ge1$. Write $\chi$ for the Legendre symbol modulo $p$. Up to nonzero rational scale, all possible score vectors are
+
+$$
+K_\epsilon(0)=0,\qquad
+K_\epsilon(p^r u)=\epsilon_r p^r\chi(u)
+\quad(0\le r<m,\ p\nmid u).
+$$
+
+Each $\epsilon_r$ can independently be $+1$ or $-1$. Fixing $\epsilon_0=1$ gives exactly $2^{m-1}$ shapes up to scale. Every displayed vector itself occurs as the score of one permutation, with unit votes. The raw modular-power score studied in the [original theorem](PROOF.md) is flat at $p=3$. Section 4 obtains the choice $\epsilon_r=1$ at every level directly from modular powers for each admissible prime.
+
+For example, the cyclic list $(0,2,4,5,6,3,1)$ has scores $(0,1,1,-1,1,-1,-1)$. At length 49, the two shapes agree at shifts coprime to 7 and have opposite signs at the nonzero multiples of 7. Both have dot product $-7$ with every nontrivial cyclic shift of themselves.
+
+## 1. Necessary cycle lengths
+
+The argument applies to any rational vector $F$ with $F(-k)=-F(k)$. Every rise–fall score has this symmetry by shifting the summation index. Each Fourier coefficient is purely imaginary and $\widehat F(0)=0$. If $F$ is flat, its nonzero-frequency coefficients therefore take just two values, $\alpha$ and $-\alpha$, with $\alpha\ne0$. For even $N$, the coefficient at $N/2$ is also real and hence zero. This excludes even lengths.
+
+For a prime $p\mid N$, put $\alpha_p=\widehat F(N/p)\in\mathbb Q(\zeta_p)$, where $\zeta_d=e^{2\pi i/d}$. If another prime $q$ divides $N$, then $\alpha_q=\pm\alpha_p$. The Chinese remainder theorem gives a cyclotomic automorphism of $\mathbb Q(\zeta_{pq})$ that conjugates $\zeta_p$ and fixes $\zeta_q$. It negates $\alpha_p$ and fixes $\alpha_q$, contradicting their equality up to sign.
+
+It follows that $N=p^m$ for one odd prime. The automorphism $\sigma_b:\zeta_p\mapsto\zeta_p^b$ sends $\alpha_p$ to $\pm\alpha_p$ because $F$ has rational coefficients. The ratios $\sigma_b(\alpha_p)/\alpha_p$ form a multiplicative character with values in $\{1,-1\}$. Complex conjugation gives value $-1$ at $b=-1$. The cyclic group of nonzero residues modulo $p$ has exactly one nontrivial quadratic character, the Legendre symbol. Its value at $-1$ forces $p\equiv3\pmod4$.
+
+## 2. All rational shapes
+
+Let $G=\sum_{a=1}^{p-1}\chi(a)\zeta_p^a$. A change of variable gives $\sigma_b(G)=\chi(b)G$. Also $|G|^2=p$. Indeed, substituting $a=sb$ in the double sum for $|G|^2$ gives an inner sum $\sum_{b=1}^{p-1}\zeta_p^{(s-1)b}$ equal to $p-1$ at $s=1$ and $-1$ elsewhere. Now $\alpha_p/G$ is fixed by every automorphism of $\mathbb Q(\zeta_p)$, so it is a nonzero rational number.
+
+For each order $p^\ell$, $1\le\ell\le m$, the representative Fourier coefficient $\widehat F(p^{m-\ell})$ equals $\pm\alpha_p$. All other coefficients of that order follow by cyclotomic conjugation. Changing its frequency by a unit $v$ multiplies the coefficient by $\chi(v)$. Thus the spectrum has at most one independent sign for each order after its scale is specified.
+
+To identify the resulting vectors, write a nonzero frequency $t=p^s v$ with $p\nmid v$. Direct summation gives
+
+$$
+\widehat K_\epsilon(t)=p^{m-1}\epsilon_{m-1-s}\chi(v)G.
+$$
+
+In fact, at valuation $r$ write the lag as $p^r(a+pj)$. Summing over $j$ gives zero unless $p^{m-r-1}\mid t$. If $p^{m-r}\mid t$, the sum over $a$ is zero because $\sum_a\chi(a)=0$. At the one surviving level $r=m-1-s$ the remaining sum is the Gauss sum shown above. Fourier inversion now proves the classification and the count up to scale. For scale one the common squared Fourier magnitude is $N^2/p$. The cyclic dot products are $N(N-1)/p$ at zero and $-N/p$ at every other shift.
+
+## 3. One permutation for every sign choice
+
+Build an order on the **indices** and use their ranks as the entries $x_j$. Induct on $m$, starting with the single index at length one. Put $L=p^{m-1}$. In each class $C_a=\{a+pt:0\le t<L\}$, order $t$ by the construction for $(\epsilon_1,\ldots,\epsilon_{m-1})$.
+
+Place $C_0$ first. For $a=1,\ldots,(p-1)/2$, append one block made of $C_a$ and $C_{p-a}$ in the following order.
+
+1. Take the first $h=(L+\epsilon_0\chi(-2a))/2$ entries of $C_a$.
+2. Take all of $C_{p-a}$.
+3. Take the remaining entries of $C_a$.
+
+Here $L$ is odd, so $h$ is an integer, including when $L=1$. Each residue class keeps its prescribed internal order.
+
+If $p\mid k$, the shift acts within each of the $p$ classes as shift $k/p$ in the smaller ordering. Their scores add to $pK_{(\epsilon_1,\ldots)}(k/p)$.
+
+If $p\nmid k$, comparisons between different blocks cancel in pairs under $j\mapsto-j-k$. This involution reverses the two block labels because an index and its negative belong to the same block. A comparison inside a block must start in residue $-k/2$ and end in residue $k/2$ modulo $p$. For $k\equiv-2a$, the shift pairs $C_a$ bijectively with $C_{p-a}$. Exactly $h$ entries of $C_a$ lie below the entire partner class, giving margin $2h-L=\epsilon_0\chi(k)$. The opposite shift reverses the margin. These two cases prove the construction at every lag.
+
+## 4. Pooling the original modular comparisons
+
+Let $S_p$ be the raw score of $(1+p)^j\bmod p^{m+1}$ and let $Q$ be the least positive representatives of the nonzero squares modulo $p$. With all $\epsilon_r=1$ the kernel also satisfies
+
+$$
+\sum_{a\in Q} S_p(ak)=B_p K_+(k),\qquad
+B_p=\sum_{a\in Q}(p-2a).
+$$
+
+Indeed, for $k=p^r u$ the raw formula is $S_p(ak)=p^r(p-2[au]_p)$. Multiplication by $u$ takes $Q$ to itself or to its complement according to $\chi(u)$. The two sums are negatives because the sum over all nonzero residues is zero. The identity also holds at lag zero. For $p\equiv3\pmod4$, $B_p$ sums an odd number of odd integers and is nonzero.
+
+At $p=7$ the three scores $S_7(k), S_7(2k), S_7(4k)$ sum to $7K_+(k)$. At $p=23$ the factor is 69. More generally, $B_3=1$ and for $p>3$ in this congruence class, $B_p=-\sum_{a=1}^{p-1}a\chi(a)=p\,h(-p)$ by Dirichlet's class number formula, where $h(-p)$ is the class number of $\mathbb Q(\sqrt{-p})$.
+
+## Prior work and scope
+
+- The quadratic Gauss sum and its Galois action are classical. Amiot uses cyclotomic conjugation to classify rational spectral units of finite order. [David Grant, *The quadratic Gauss sum redux*](https://euclid.colorado.edu/~grant/publications/quadraticgauss.pdf) · [Emmanuel Amiot, Section 3.2](https://arxiv.org/abs/0907.0857)
+- When every nonzero lag has score $+1$ or $-1$, the positive lags of a flat vector form a cyclic skew Hadamard difference set. The classical classification gives prime length and the Paley pattern in that case. The magnitudes $p^r$ above allow higher prime powers. [Ó Catháin, Theorem 6.3](https://maths.nuigalway.ie/~padraig/Docs/PadraigOCathainPhdThesis.pdf)
+- A related voting problem asks for the fewest rankings that represent a Paley tournament. Our construction prescribes exact margins using all cyclic shifts of one ordering. [Gogoi, preprint](https://doi.org/10.2139/ssrn.6824818)
+- Dirichlet's weighted character sum gives the class-number factor in Section 4. [McLeman and Rasmussen, Theorem 1](https://arxiv.org/pdf/1008.4766)
+
+The candidate contribution is the exact realization by cyclic rise–fall comparisons, including the recursive construction and the modular-orbit formula. Priority remains unverified.
