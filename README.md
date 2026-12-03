@@ -8,6 +8,8 @@ Take the powers of four modulo 27 in the order they occur.
 
 Compare each entry with the one three places ahead, wrapping around. Six entries rise and three fall. The margin is $+3$. At every larger power of three the same shift wins by exactly three.
 
+The [research manuscript](paper/flat-rise-fall-scores.tex) gives the classification, the scale bounds, and explicit certificates for all admissible primes through 43. Compile it with `tectonic paper/flat-rise-fall-scores.tex`.
+
 ## Powers of four
 
 Let $x_j$ be the least nonnegative residue of $4^j$ modulo $3^n$, with $n\ge 2$. The cycle has length $N=3^{n-1}$. Let $S(k)$ be the number of rises minus the number of falls from $x_j$ to $x_{j+k}$ over the full cycle. Set $S(0)=0$.
