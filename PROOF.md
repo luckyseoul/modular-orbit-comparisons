@@ -40,6 +40,8 @@ $$
 
 There are no ties for a nonzero lag. Substituting in $S(k)=N-2D$ proves the formula.
 
+In terms of Dedekind's sawtooth $((x))=x-\lfloor x\rfloor-\tfrac12$, the theorem reads $S(k)=-2p^{r+1}((a/p))$. The same counting step works for any cyclic group of units, and [Other orbits](ORBITS.md) gives the general formula.
+
 ## 2. The finite Fourier transform
 
 Use the convention $\widehat S(t)=\sum_{k=0}^{N-1} S(k)e^{2\pi i tk/N}$. We have $\widehat S(0)=0$ by $S(N-k)=-S(k)$. For $0<t<N$, remove all factors of $p$ from $t$ and call its remaining residue modulo $p$ the digit $d\in\{1,\ldots,p-1\}$. Then
@@ -60,6 +62,8 @@ $$
 
 The middle identity follows from $\sum_{a=1}^{p-1}z^a=-1$ and $\sum_{a=1}^{p-1}az^a=-p/(1-z)$.
 
+On each valuation level this is Eisenstein's finite Fourier series of the sawtooth, $((n/p))=\frac{i}{2p}\sum_{k=1}^{p-1}\cot(\pi k/p)\,e^{2\pi ikn/p}$, scaled by $-2p^{r+1}$.
+
 ## 3. Ternary autocorrelation and Hilbert kernel
 
 For $p=3$, both possible digits give $|\widehat S(t)|^2=N^2/3$. For every odd prime $p\ge5$, digits 1 and 2 give different magnitudes. This proves uniqueness within the stated family.
@@ -74,8 +78,13 @@ For nonzero $k=3^r u$, define $|k|_3=3^{-r}$ and let $\chi_3(u)$ be $+1$ for $u\
 
 For the explicit finite normalization, let $Hf(j)=(\sqrt{3}/N)\sum_k S(k)f(j-k)$. Its multiplier is zero on constants and $i\chi_3(d)$ at every nonzero frequency, by Section 2. In particular, $H^2f=-f$ for every mean-zero vector.
 
+The squares modulo $3^n$ are exactly the residues $1\bmod3$. So this ternary score is also the $p=3$ case of a second family, comparisons along the square class modulo $p^n$ for $p\equiv3\pmod4$, where the class number of $\mathbb Q(\sqrt{-p})$ multiplies a $p$-adic Hilbert kernel. [Other orbits, Section 3](ORBITS.md#3-square-classes-and-the-class-number)
+
 ## Prior work
 
 - Michael Coons and Heath Winning study the modular distribution of powers of two modulo powers of three. The powers of four occur at the even exponents of their orbit. [Journal of Integer Sequences, 2015](https://cs.uwaterloo.ca/journals/JIS/VOL18/Coons/coons2.html)
 - Christoph Bandt studies up–down balance at a specified lag. With uniform sampling over our cycle, his normalized statistic is $S(k)/N$ for nonzero $k$. [Statistical Papers, Section 7](https://doi.org/10.1007/s00362-020-01171-7)
 - Yu. A. Neretin gives the $p$-adic Hilbert kernel in terms of the quadratic character of the first nonzero digit and the $p$-adic norm. [Section 4.1](https://www.mat.univie.ac.at/~neretin/sharo.pdf#page=9)
+- Phillips defined $p$-adic analogues of the Hilbert transform from a set $\Phi$ of frequencies with $\Phi\cap-\Phi=\emptyset$ and $\Phi\cup-\Phi$ equal to all nonzero frequencies. For $p=3$, the frequencies with first digit 1 give the multiplier $i\chi_3(d)$ above. [K. Phillips, *Pacific J. Math.* 23 (1967), 329–347](https://msp.org/pjm/1967/23-2/p12.xhtml)
+- The cotangent formula in Section 2 is Eisenstein's finite Fourier series of the sawtooth function, the main tool for Dedekind sums. [Rademacher and Grosswald, *Dedekind Sums*, p. 14](https://doi.org/10.5948/UPO9781614440161)
+- The count in Section 1 compares $x$ with $[cx]_M$ over a subgroup. Over the full unit group modulo a prime the count is always balanced, as Sun's Lemma 2.7 shows. [Zhi-Wei Sun, *Finite Fields Appl.* 59 (2019)](https://arxiv.org/abs/1809.07766)
