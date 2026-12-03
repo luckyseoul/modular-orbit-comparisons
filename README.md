@@ -8,7 +8,9 @@ Take the powers of four modulo 27 in the order they occur.
 
 Compare each entry with the one three places ahead, wrapping around. Six entries rise and three fall. The margin is $+3$. At every larger power of three the same shift wins by exactly three.
 
-The [research manuscript](paper/flat-rise-fall-scores.tex) gives the classification, the scale bounds, and explicit certificates for all admissible primes through 43. Compile it with `tectonic paper/flat-rise-fall-scores.tex`.
+The research note **Exact margins for flat cyclic rise–fall scores** proves why scale 7 is impossible at length 31 and attainable at 961. It gives a prime-power criterion, all scales for admissible primes through 43, and exact odds for Bozóki’s Paley dice. Bednay and Bozóki’s 2013 construction supplies the prime-length unit-margin case. [Note and proofs](paper/flat-rise-fall-scores.tex) · [Bednay and Bozóki, §2.3](https://eprints.sztaki.hu/7623/) · [Bozóki, §4](https://doi.org/10.18514/MMN.2014.659)
+
+Compile the note with `latexmk -pdf paper/flat-rise-fall-scores.tex` or `tectonic paper/flat-rise-fall-scores.tex`.
 
 ## Powers of four
 
@@ -64,7 +66,7 @@ The verifier counts every lag directly, checks all Fourier frequencies with inte
 
 Run `python3 verify_flat.py` for the ordering construction and modular pooling identity. It also enumerates all cyclic orderings through length 9 and all candidate Fourier sign patterns at odd lengths through 31.
 
-Run `python3 verify_orbits.py` for the general orbit formula and the class-number theorem. Run `python3 verify_scales.py` for the prime certificates, all four sign choices at 121, 529 and 961, the excess bound and the exhaustive search at length 11. Add `--full` to recompute the bound at length 23, which takes about a minute.
+Run `python3 verify_orbits.py` for the general orbit formula, the class-number theorem and the exact dice probabilities at every eligible prime from 7 through 67. Run `python3 verify_scales.py` for the prime certificates, all four sign choices at 121, 529 and 961, the excess bound and the exhaustive search at length 11. Add `--full` to recompute the bound at length 23, which takes about a minute.
 
 The exact prime-length exclusion search uses a C++20 compiler. The optional final argument sets the expected answer and makes a mismatch exit with status 1. At length 31 the subset table uses 512 MiB.
 
@@ -77,4 +79,4 @@ c++ -O3 -std=c++20 verify_scale_search.cpp -o /tmp/verify_scale_search
 
 ## Research status
 
-The identities, the length classification, the orbit formulas and the scale bound have proofs. Which scales occur is settled only at the lengths listed in [FLAT.md, Section 5](FLAT.md#5-which-scales-occur). The candidate contribution is the exact realization of these kernels by cyclic comparisons, including all admissible score shapes, the modular pooling formula and its square-class reading. Publication priority remains unverified.
+The note’s contribution is the exact scale criterion for a single cyclic ordering, its consequence for all odd scales strictly below the Paley bound from exponent three onward, and the three prime-to-square transitions. The general case of equality with the bound remains open. [Scale theorem and finite results](FLAT.md#5-which-scales-occur)

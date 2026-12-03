@@ -1,8 +1,9 @@
-"""Check rise-fall scores of general multiplicative orbits (ORBITS.md)."""
+"""Check multiplicative orbit scores and the note's formula for Bozóki's dice."""
 
 import cmath
 import random
 import sys
+from bisect import bisect_left
 from math import gcd, isqrt
 
 
@@ -174,12 +175,39 @@ def check_pooling():
     print("PASS  Corollary 3: FLAT.md pooling equals the square-class score on lags in 1+pZ")
 
 
+def check_bozoki_dice():
+    """Count independent face pairs in Bozóki's 2014 construction, Section 4."""
+    primes = [p for p in range(7, 68, 4) if is_prime(p)]
+    pairs = 0
+    for p in primes:
+        squares = sorted({i * i % p for i in range(1, p)})
+        dice = [[] for _ in range(p)]
+        for block, q in enumerate(squares):
+            inverse = pow(q, -1, p)
+            for t in range(p):
+                offset = p * (block * p + t)
+                for i, die in enumerate(dice):
+                    die.append(offset + (t + inverse * i) % p)
+
+        faces = p * len(squares)
+        expected_margin = p * class_number(p)
+        for i, first in enumerate(dice):
+            for j in range(i + 1, p):
+                # Each die is sorted by row. Count every face of i below a face of j.
+                wins = sum(bisect_left(first, face) for face in dice[j])
+                if 2 * wins - faces * faces != expected_margin * legendre(j - i, p):
+                    raise ArithmeticError(f"Bozóki dice odds fail: p={p}, dice {i} and {j}")
+                pairs += 1
+    print(f"PASS  Bozóki dice: all {pairs} pairs for all {len(primes)} eligible primes from 7 to 67")
+
+
 def main():
     try:
         check_counting_step()
         check_bernoulli_form()
         check_square_classes()
         check_pooling()
+        check_bozoki_dice()
     except ArithmeticError as error:
         print(f"FAIL  {error}", file=sys.stderr)
         return 1
