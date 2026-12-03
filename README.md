@@ -42,7 +42,7 @@ A cyclic list of $N\ge2$ distinct numbers can have rise–fall scores with equal
 
 At each admissible length, there are exactly $2^{m-1}$ possible score vectors up to scale. The proof constructs a permutation for each shape. It also recovers the quadratic-character kernel from the original modular orbit by adding scores at quadratic-residue multiples of the lag. For $p=7$, these multiples are 1, 2 and 4. [Classification, construction and prior work](FLAT.md)
 
-The scale itself is not forced to be 1. One ordering of length 19 has every score equal to $3(k/19)$, and one of length 31 reaches $5(k/31)$. The scales are known exactly at the lengths $3^m$, $7^m$ and $19^m$. [Which scales occur](FLAT.md#5-which-scales-occur)
+The scale itself is not forced to be 1. One ordering of length 19 has every score equal to $3(k/19)$, and orderings of lengths 31 and 43 reach $5(k/p)$. The scales are known exactly at the lengths $3^m$, $7^m$ and $19^m$. [Which scales occur](FLAT.md#5-which-scales-occur)
 
 ## Reproduce
 

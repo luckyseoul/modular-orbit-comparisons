@@ -93,7 +93,7 @@ To see this, put $L=p^{m-1}$ and order the positions by their entries. The sum $
 
 Subset dynamic programming gives $F(3)=1$, $F(7)=7$, $F(11)=15$, $F(19)=43$ and $F(23)=69$. A bilinear character sum bound, $|\sum_{a\in A,b\in B}\chi(b-a)|\le\sqrt{p|A||B|}$, applied to repeated halves of an order, gives $F(p)=O(p^{3/2}\log p)$ and so $c=O(\sqrt p\log p)$.
 
-**Values.** SAT searches found orderings of length 19, 23 and 43 with every score $3\chi(k)$, and orderings of length 31 with every score $3\chi(k)$ or $5\chi(k)$. [verify_scales.py](verify_scales.py) checks them directly. An exhaustive search shows that no ordering of length 11 has scores $3\chi(k)$, even though the bound allows it. Together with lifting, the positive scales are as follows.
+**Values.** SAT searches found orderings of length 19 and 23 with every score $3\chi(k)$, and orderings of length 31 and 43 with every score $3\chi(k)$ or $5\chi(k)$. [verify_scales.py](verify_scales.py) checks them directly. An exhaustive search shows that no ordering of length 11 has scores $3\chi(k)$, even though the bound allows it. Together with lifting, the positive scales are as follows.
 
 | Length | Positive scales |
 | --- | --- |
@@ -102,8 +102,7 @@ Subset dynamic programming gives $F(3)=1$, $F(7)=7$, $F(11)=15$, $F(19)=43$ and 
 | $11^m$, $m\ge2$ | 1, possibly 3 |
 | $19^m$ | exactly 1 and 3 |
 | $23^m$ | 1 and 3, possibly 5 |
-| $31^m$ | 1, 3 and 5, larger values open |
-| $43^m$ | 1 and 3, larger values open |
+| $31^m$, $43^m$ | 1, 3 and 5, larger values open |
 
 So the flat score vectors at the lengths $3^m$ and $7^m$ are exactly the $2^m$ vectors $\pm K_\epsilon$, and at the lengths $19^m$ they are the $2^{m+1}$ vectors $\pm K_\epsilon$ and $\pm3K_\epsilon$. Which odd scales occur in general, and whether the largest grows like $\sqrt p$, is open.
 
