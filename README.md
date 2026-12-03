@@ -42,7 +42,7 @@ A cyclic list of $N\ge2$ distinct numbers can have rise–fall scores with equal
 
 At each admissible length, there are exactly $2^{m-1}$ possible score vectors up to scale. The proof constructs a permutation for each shape. It also recovers the quadratic-character kernel from the original modular orbit by adding scores at quadratic-residue multiples of the lag. For $p=7$, these multiples are 1, 2 and 4. [Classification, construction and prior work](FLAT.md)
 
-The scale itself is not forced to be 1. One ordering of length 19 has every score equal to $3(k/19)$, and orderings of lengths 31 and 43 reach $5(k/p)$. The scales are known exactly at the lengths $3^m$, $7^m$ and $19^m$. [Which scales occur](FLAT.md#5-which-scales-occur)
+Changing the exponent can introduce a new scale. Scale 3 is impossible at length 11 and appears at 121. Scale 5 is impossible at 23 and appears at 529. Scale 7 is impossible at 31, appears at 961, and already occurs at prime length 43. These results determine all scales at every power of the seven admissible primes through 43. Every positive odd scale strictly below the Paley excess bound occurs at every exponent from three onward. [Proofs and complete status table](FLAT.md#5-which-scales-occur)
 
 ## Reproduce
 
@@ -62,7 +62,16 @@ The verifier counts every lag directly, checks all Fourier frequencies with inte
 
 Run `python3 verify_flat.py` for the ordering construction and modular pooling identity. It also enumerates all cyclic orderings through length 9 and all candidate Fourier sign patterns at odd lengths through 31.
 
-Run `python3 verify_orbits.py` for the general orbit formula and the class-number theorem. Run `python3 verify_scales.py` for the scale certificates, the excess bound and the exhaustive search at length 11. Add `--full` to recompute the bound at length 23, which takes about a minute.
+Run `python3 verify_orbits.py` for the general orbit formula and the class-number theorem. Run `python3 verify_scales.py` for the prime certificates, all four sign choices at 121, 529 and 961, the excess bound and the exhaustive search at length 11. Add `--full` to recompute the bound at length 23, which takes about a minute.
+
+The exact prime-length exclusion search uses a C++20 compiler. The optional final argument sets the expected answer and makes a mismatch exit with status 1. At length 31 the subset table uses 512 MiB.
+
+```sh
+c++ -O3 -std=c++20 verify_scale_search.cpp -o /tmp/verify_scale_search
+/tmp/verify_scale_search 23 3 SAT
+/tmp/verify_scale_search 23 5 UNSAT
+/tmp/verify_scale_search 31 7 UNSAT
+```
 
 ## Research status
 

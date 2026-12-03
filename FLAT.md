@@ -93,24 +93,48 @@ To see this, put $L=p^{m-1}$ and order the positions by their entries. The sum $
 
 Subset dynamic programming gives $F(3)=1$, $F(7)=7$, $F(11)=15$, $F(19)=43$ and $F(23)=69$. A bilinear character sum bound, $|\sum_{a\in A,b\in B}\chi(b-a)|\le\sqrt{p|A||B|}$, applied to repeated halves of an order, gives $F(p)=O(p^{3/2}\log p)$ and so $c=O(\sqrt p\log p)$.
 
-**Values.** SAT searches found orderings of length 19 and 23 with every score $3\chi(k)$, and orderings of length 31 and 43 with every score $3\chi(k)$ or $5\chi(k)$. [verify_scales.py](verify_scales.py) checks them directly, and [scale_search.py](scale_search.py) reruns the search (it needs PySAT). Margin 5 at length 23 got no answer within 30 minutes on two cores. An exhaustive search shows that no ordering of length 11 has scores $3\chi(k)$, even though the bound allows it. Together with lifting, the positive scales are as follows.
+**Values.** The prime-length certificates reach scale 3 at 19 and 23, scale 5 at 31, and scale 7 at 43. Each list is checked by direct comparisons at every lag. Exhaustive searches exclude scale 3 at 11, scale 5 at 23 and scale 7 at 31. The upper bound uses $F(31)=105$ and $F(43)=183$. In the notation of a maximum acyclic subgraph, $F(p)=2\,\mathrm{MAS}(P_p)-\binom p2$. Goemans and Hall give the exact optima at 11, 19 and 23 in Table 2. Chindelevitch and Harutyunyan report $\mathrm{MAS}(P_{31})=285$ and certify $\mathrm{MAS}(P_{43})=543$ in their orbit computation. The verifier below also recomputes $F(31)$. [Goemans and Hall](https://math.mit.edu/~goemans/PAPERS/GoemansHall-1996-TheStrongestFacetsOfTheAcyclicSubgraphPolytopeAreUnknown.pdf) · [Chindelevitch and Harutyunyan, §7 and Appendices E–F](https://arxiv.org/abs/2607.26690)
 
 | Length | Positive scales |
 | --- | --- |
 | $3^m$, $7^m$ | exactly 1 |
 | $11$ | exactly 1 |
-| $11^m$, $m\ge2$ | 1, possibly 3 |
+| $11^m$, $m\ge2$ | exactly 1 and 3 |
 | $19^m$ | exactly 1 and 3 |
-| $23^m$ | 1 and 3, possibly 5 |
-| $31^m$, $43^m$ | 1, 3 and 5, larger values open |
+| $23$ | exactly 1 and 3 |
+| $23^m$, $m\ge2$ | exactly 1, 3 and 5 |
+| $31$ | exactly 1, 3 and 5 |
+| $31^m$, $m\ge2$ | exactly 1, 3, 5 and 7 |
+| $43^m$ | exactly 1, 3, 5 and 7 |
 
-So the flat score vectors at the lengths $3^m$ and $7^m$ are exactly the $2^m$ vectors $\pm K_\epsilon$, and at the lengths $19^m$ they are the $2^{m+1}$ vectors $\pm K_\epsilon$ and $\pm3K_\epsilon$. Which odd scales occur in general, and whether the largest grows like $\sqrt p$, is open.
+**Exhaustive prime-length test.** For $q$ a nonzero square, orient the edge from $v$ to $v+q$. The desired ranking puts precisely $(p-c)/2$ edges of each difference $q$ backward. Translation and multiplication of indices by a square preserve all target margins. Since $-1$ is a nonsquare, these operations carry the first two vertices of any ranking to either $(0,1)$ or $(1,0)$. Both orders are searched.
+
+On subsets of the vertices other than 0 and 1, precompute the minimum number $B(A)$ of backward edges in an order of $A$. Here $B(\varnothing)=0$, and placing $v$ first costs the number of edges from $A\setminus\{v\}$ into $v$, plus $B(A\setminus\{v\})$. The search then builds the order one vertex at a time. Choosing $v$ fixes the comparisons with every remaining vertex. Discard a branch if it exceeds a rise or fall quota for any $q$, or if the remaining total backward-edge budget is below $B(A)$. Every completion must meet both tests. Every surviving complete order is checked against the prescribed quotas. The two impossible cases at 23 and 31 visit 6,466,986 and 2,522 search nodes, respectively, after the subset table is built. [Exact verifier](verify_scale_search.cpp) · [Prime and square certificates](verify_scales.py)
+
+### Combining different orders in the residue classes
+
+Write $b=(p-1)/2$ and $L=p^{m-1}$, with $m\ge2$. **A positive odd scale $c$ occurs if and only if there are $L$ prime-length rank lists whose scores sum to $Lc\chi$. Whenever it occurs, every sign choice at that length is realizable.** Indeed, in any flat ordering the lags $Lu$ act separately on the $L$ residue classes modulo $L$. Restrict the ranking to each class and reverse all the restrictions if the deepest sign is negative. Their scores sum to $Lc\chi$. A nonzero shift in a prime-length cycle has at least one rise and one fall, so this sum also forces $c\le p-2$.
+
+Conversely, use these $L$ orders at the bottom of the Section 3 construction. The $p$ classes at any split may have different internal orders. A unit lag still has margin $c\epsilon_r\chi(u)$ for local lag $u$ at depth $r$, because each cut counts entries on either side of a whole partner class. The cut is valid since its class has size at least $p$. A lag divisible by $p$ adds the child margins, so a lag of valuation $r<m-1$ gets the required factor $p^r$ from the $p^r$ nodes at that depth. At the deepest level one gets the prescribed sum of the leaf scores. Reversing all leaf orders sets the opposite deepest sign without affecting the cuts.
+
+For a prime-length rank list $x$, its excess is $E(x)=\sum_{q\in Q}S_x(q)$, with $Q$ the nonzero squares. The $b$ lists $x^{(a)}_j=x_{aj}$, $a\in Q$, have total score $E(x)\chi$. Indeed $a k$ runs through $Q$ for a square $k$ and through $-Q$ for a nonsquare. Also every odd excess from $-F(p)$ to $F(p)$ occurs. An adjacent transposition in the linear ranking changes the excess by exactly two, and a path of such transpositions joins a maximizing order to its reverse.
+
+**Theorem.** Put $t=(L-1)/b$. A positive odd scale $c\le p$ occurs for every shape at $p^m$ whenever $Lc-1\le tF(p)$. In particular **every positive odd scale strictly below $F(p)/b$ occurs at every exponent $m\ge3$**.
+
+Use one unit-scale leaf and $t$ groups of square relabelings. The integer $t$ is even since $p\equiv1\pmod{2b}$. Choose their $t$ excesses to sum to the even integer $Lc-1$, using the interval of odd excesses just proved. This gives exactly the required collection of $L$ leaves. For the last assertion put $d=F(p)-bc>0$. The condition becomes $td\ge c-1$. At $m\ge3$, $t\ge2(p+1)$, and $c<p$ follows from $F(p)\le pb$. This argument leaves equality with the bound as a separate case.
+
+At $p=23$, the increasing order has excess 69. Interchanging the six adjacent rank pairs $(0,1),(2,3),\ldots,(10,11)$ lowers it to 57. Two groups of eleven square relabelings of this order and one unit-scale leaf contribute $57+57+1=23\cdot5$. Scale 5 therefore first occurs at length 529.
+
+At $p=11$ the target scale 3 meets the bound exactly. Three explicit length-11 orders in the verifier have total score $9\chi$ and each has excess 15. Two copies of the triple and the five square relabelings of its first member contribute $9+9+15=11\cdot3$. This gives scale 3 first at length 121 in the powers of 11.
+
+At $p=31$, scale 7 also meets the bound. The six rank lists and their square multipliers in the verifier give 31 orders, with multiplicities 8, 3, 3, 3, 13 and 1 across the six lists. Their summed margin at each nonzero lag $u$ is $217\chi(u)=31\cdot7\chi(u)$. Joining them produces scale 7 at length 961. The verifier counts every lag of all four sign choices at 121, 529 and 961. Section 3 then lifts each square-length construction to every higher exponent.
 
 ## Prior work and scope
 
 - The quadratic Gauss sum and its Galois action are classical. Amiot uses cyclotomic conjugation to classify rational spectral units of finite order. [David Grant, *The quadratic Gauss sum redux*](https://euclid.colorado.edu/~grant/publications/quadraticgauss.pdf) · [Emmanuel Amiot, Section 3.2](https://arxiv.org/abs/0907.0857)
 - When every nonzero lag has score $+1$ or $-1$, the positive lags of a flat vector form a cyclic skew Hadamard difference set. The classical classification, due to Baumert (*Cyclic Difference Sets*, Theorem 4.15), gives prime length and the Paley pattern in that case. Sections 1 and 2 reprove it. The magnitudes $p^r$ above allow higher prime powers. [Ó Catháin, Theorem 6.3](https://maths.nuigalway.ie/~padraig/Docs/PadraigOCathainPhdThesis.pdf) ([repository copy](https://researchrepository.universityofgalway.ie/entities/publication/ae633c8c-d41e-4235-ae22-a657cd5f5ed9))
+- Edemskiy's generalized cyclotomic sequences already allow an independent choice of residue class at each divisibility level. Chen and Liu give the unit-part Legendre signs explicitly in equation (4). The ordering construction here realizes the signed magnitudes as unweighted comparison counts. [Edemskiy](https://doi.org/10.1007/s10623-010-9474-9) · [Chen and Liu](https://doi.org/10.3390/math7100950)
 - A related voting problem asks for the fewest rankings that represent a Paley tournament. Our construction prescribes exact margins using all cyclic shifts of one ordering, and Section 5 asks which uniform margins those shifts can give. [Gogoi, preprint](https://doi.org/10.2139/ssrn.6824818)
 - Dirichlet's weighted character sum gives the class-number factor in Section 4. [McLeman and Rasmussen, Theorem 1](https://arxiv.org/pdf/1008.4766)
 
-The candidate contribution is the exact realization by cyclic rise–fall comparisons, including the recursive construction and the modular-orbit formula. Priority remains unverified.
+The candidate contribution is the realization of these kernels by cyclic rise–fall comparisons, including the scale criterion, the prime-to-square changes and the modular-orbit formula. Priority remains unverified.

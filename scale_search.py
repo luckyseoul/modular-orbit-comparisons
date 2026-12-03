@@ -1,6 +1,6 @@
 """SAT search for a cyclic ordering of prime length p whose rise-fall scores are all c*(k/p).
 
-Requires PySAT (pip install python-sat). The certificates in verify_scales.py came from this search.
+Requires PySAT (pip install python-sat). See verify_scales.py for directly checked prime-length certificates.
 
     python3 scale_search.py 23 5 --timeout 7200
 

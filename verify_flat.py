@@ -3,7 +3,14 @@
 from itertools import permutations, product
 from math import gcd, isqrt
 
-from verify import check_flat_dot_products, count_rises_minus_falls, modular_orbit
+from pathlib import Path
+from runpy import run_path
+
+# Load this specific sibling even when Python omits the script directory in isolated mode.
+_helpers = run_path(str(Path(__file__).resolve().with_name("verify.py")))
+check_flat_dot_products = _helpers["check_flat_dot_products"]
+count_rises_minus_falls = _helpers["count_rises_minus_falls"]
+modular_orbit = _helpers["modular_orbit"]
 
 
 def legendre(a, prime):
