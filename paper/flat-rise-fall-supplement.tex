@@ -10,6 +10,7 @@
 \fi
 \usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 \hypersetup{pdftitle={Supplementary proofs for flat cyclic rise-fall scores},
  pdfauthor={Nicholas Perry},pdfsubject={Combinatorics of cyclic rankings and Paley tournaments}}
 \newtheorem{theorem}{Theorem}
@@ -22,6 +23,7 @@
 \newcommand{\word}[1]{\texttt{#1}}
 \title[Supplementary proofs for flat cyclic scores]{Supplementary proofs for flat cyclic rise--fall scores}
 \author{Nicholas Perry}
+\thanks{ORCID iD\enspace\url{https://orcid.org/0009-0006-4412-4445}.}
 \date{December 4, 2026}
 \address{Independent researcher, Council Bluffs, Iowa, USA}
 \begin{document}
@@ -110,7 +112,7 @@ the sum on $a$ is $\sum_a\chi(a)=0$. Inversion proves \eqref{e:shape},
 and the margin at a unit lag forces the scale of a score to be an odd
 integer. The equal-magnitude case recovers Baumert's cyclic skew
 difference-set theorem \cite[Thm.~4.15]{baumert}. Residue signs at successive levels
-also occur in generalized cyclotomic sequences \cite{edemskiy,chen}.
+also occur in generalized cyclotomic sequences \cite{edemskiy} and \cite[Eq.~(4)]{chen}.
 
 \subsection*{The unit-margin predecessor}
 Here is the exact count implicit in Bednay and Boz\'oki's proof \cite{BB}.
@@ -210,7 +212,7 @@ Writing $\operatorname{MAS}$ for the maximum number of forward arcs,
 $F(p)=2\operatorname{MAS}(P_p)-\binom p2$. Goemans and Hall give the
 values at $11,19,23$ \cite[Table~2]{GH}. The programs recompute $F(p)$
 through $31$. At $43$ we use the external optimum
-$\operatorname{MAS}(P_{43})=543$ \cite[Sec.~7.1]{CH}. Scale $9$ at any
+$\operatorname{MAS}(P_{43})=543$ \cite[Sec.~7.1 and Table~3]{CH}. Scale $9$ at any
 $43^m$ would require at least $(903+21\cdot9)/2=546$ forward arcs by
 Theorem~\ref{th:scale}. The supplement gives prime-length witnesses for
 every listed scale above one.
@@ -274,9 +276,10 @@ lags. Thus $7=F(31)/15$ is attained at $31^2$. Theorem~\ref{th:scale}
 now gives the higher powers in Table~\ref{tab:scales}.
 
 \subsection*{Computational supplement}
-The accompanying source archive includes the rank lists and the exact
-exclusion search in \texttt{verify\_scales.py} and
-\texttt{verify\_scale\_search.cpp}. It checks all four sign choices at
+The rank lists and both searches accompany the note.
+The search in \nolinkurl{verify_scale_search.cpp} starts with the lowest rank.
+The independent search in \nolinkurl{verify_scale_search_topdown.c} starts
+with the highest. The verifier \nolinkurl{verify_scales.py} checks all four sign choices at
 $121,529,961$. For Proposition~\ref{th:dice}, \texttt{verify\_orbits.py}
 counts face pairs for all $6{,}871$ pairs of dice at the nine eligible
 primes from $7$ to $67$. It computes $h(-p)$ independently using reduced
@@ -323,49 +326,49 @@ AI tools assisted with the mathematical exploration, verification code,
 and manuscript preparation.
 
 \begin{thebibliography}{9}
-\bibitem{bandt} C. Bandt,
-\href{https://doi.org/10.1007/s00362-020-01171-7}{Order patterns, their
-variation and change points in financial time series and Brownian motion},
-\emph{Statist. Papers} \textbf{61} (2020), 1565--1588.
+\bibitem{bandt} C. Bandt, Order patterns, their variation and change points in
+financial time series and Brownian motion, \emph{Statistical Papers}
+\textbf{61} (2020), no.~4, 1565--1588.
+\url{https://doi.org/10.1007/s00362-020-01171-7}.
 
-\bibitem{baumert} L.~D. Baumert,
-\href{https://doi.org/10.1007/BFb0061260}{\emph{Cyclic Difference Sets}},
-Lecture Notes in Math., vol.~182, Springer, 1971.
+\bibitem{baumert} L.~D. Baumert, \emph{Cyclic Difference Sets}, Lecture Notes in
+Mathematics, vol.~182, Springer, Berlin, 1971.
+\url{https://doi.org/10.1007/BFb0061260}.
 
-\bibitem{BB} D. Bednay and S. Boz\'oki,
-\href{https://eprints.sztaki.hu/7623/}{Constructions for nontransitive dice sets},
-\emph{Proc. 8th Japanese--Hungarian Symposium on Discrete Mathematics and
-Its Applications}, Veszpr\'em, 2013, pp.~15--23.
+\bibitem{BB} D. Bednay and S. Boz\'oki, Constructions for nontransitive dice sets,
+in \emph{Proceedings of the 8th Japanese--Hungarian Symposium on Discrete
+Mathematics and Its Applications} (A. Frank, A. Recski and G. Wiener, eds.),
+BME VIK, Budapest, 2013, pp.~15--23. ISBN 978-963-313-082-7.
+\url{https://eprints.sztaki.hu/7623/}.
 
-\bibitem{B} S. Boz\'oki,
-\href{https://doi.org/10.18514/MMN.2014.659}{Nontransitive dice sets realizing
-the Paley tournaments for solving Sch\"utte's tournament problem},
-\emph{Miskolc Math. Notes} \textbf{15} (2014), 39--50. \href{https://real.mtak.hu/87870/1/659.pdf}{Open copy}.
+\bibitem{B} S. Boz\'oki, Nontransitive dice sets realizing the Paley tournaments
+for solving Sch\"utte's tournament problem, \emph{Miskolc Mathematical Notes}
+\textbf{15} (2014), no.~1, 39--50.
+\url{https://doi.org/10.18514/MMN.2014.659}.
 
-\bibitem{chen} X. Chen and H. Liu,
-\href{https://doi.org/10.3390/math7100950}{Autocorrelation values of generalized
-cyclotomic sequences with period $p^{n+1}$}, \emph{Mathematics} \textbf{7}
-(2019), art.~950.
+\bibitem{chen} X. Chen and H. Liu, Autocorrelation values of generalized
+cyclotomic sequences with period $p^{n+1}$, \emph{Mathematics} \textbf{7}
+(2019), no.~10, article 950. \url{https://doi.org/10.3390/math7100950}.
 
-\bibitem{CH} L. Chindelevitch and A. Harutyunyan,
-\href{https://arxiv.org/pdf/2607.26690v1}{Tournaments determined by three and five
-voters}, preprint, arXiv:2607.26690v1 (2026).
-\href{https://doi.org/10.5281/zenodo.22040443}{Archived code} and
-\href{https://github.com/Leonardini/TournamentsBeyond5Voters/blob/060914e8bd816341a681df5bda0cfcda20a301a9/reports/paley43-five-voters/report.md}{reproduction report}.
+\bibitem{CH} L. Chindelevitch and A. Harutyunyan, \emph{Tournaments determined by
+three and five voters}, preprint, \href{https://arxiv.org/pdf/2607.26690v1}{arXiv:2607.26690v1}
+(2026). \url{https://doi.org/10.48550/arXiv.2607.26690}.
+Verification software, \url{https://doi.org/10.5281/zenodo.22040443}.
+\href{https://github.com/Leonardini/TournamentsBeyond5Voters/blob/060914e8bd816341a681df5bda0cfcda20a301a9/reports/paley43-five-voters/report.md}{Reproduction report for $P_{43}$}.
 
-\bibitem{edemskiy} V. Edemskiy,
-\href{https://doi.org/10.1007/s10623-010-9474-9}{About computation of the
-linear complexity of generalized cyclotomic sequences with period $p^{n+1}$},
-\emph{Des. Codes Cryptogr.} \textbf{61} (2011), 251--260.
+\bibitem{edemskiy} V. Edemskiy, About computation of the linear complexity of
+generalized cyclotomic sequences with period $p^{n+1}$, \emph{Designs, Codes
+and Cryptography} \textbf{61} (2011), 251--260.
+\url{https://doi.org/10.1007/s10623-010-9474-9}.
 
-\bibitem{GH} M.~X. Goemans and L.~A. Hall,
-\href{https://math.mit.edu/~goemans/PAPERS/GoemansHall-1996-TheStrongestFacetsOfTheAcyclicSubgraphPolytopeAreUnknown.pdf}{The strongest facets of the acyclic subgraph polytope are unknown},
-\emph{Integer Programming and Combinatorial Optimization}, Lecture Notes in
-Comput. Sci., vol.~1084, Springer, 1996, 415--429.
+\bibitem{GH} M.~X. Goemans and L.~A. Hall, The strongest facets of the acyclic
+subgraph polytope are unknown, in \emph{Integer Programming and Combinatorial
+Optimization} (W.~H. Cunningham, S.~T. McCormick and M. Queyranne, eds.),
+Lecture Notes in Computer Science, vol.~1084, Springer, Berlin, 1996,
+pp.~415--429. \url{https://doi.org/10.1007/3-540-61310-2_31}.
 
-\bibitem{MR} C. McLeman and C. Rasmussen,
-\href{https://doi.org/10.1112/blms/bds049}{Class number formulas via 2-isogenies
-of elliptic curves}, \emph{Bull. Lond. Math. Soc.} \textbf{44} (2012),
-1221--1236.
+\bibitem{MR} C. McLeman and C. Rasmussen, Class number formulas via 2-isogenies
+of elliptic curves, \emph{Bulletin of the London Mathematical Society}
+\textbf{44} (2012), no.~6, 1221--1236. \url{https://doi.org/10.1112/blms/bds049}.
 \end{thebibliography}
 \end{document}

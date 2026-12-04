@@ -1,82 +1,147 @@
 \documentclass[12pt,letterpaper]{article}
-\usepackage[letterpaper,margin=1.03in,top=.82in,bottom=.78in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
 \fi
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 \hypersetup{pdftitle={Exact margins for flat cyclic rise-fall scores},
  pdfauthor={Nicholas Perry},pdfsubject={Cyclic comparisons and Paley tournaments}}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\linespread{1.04}
-\newcommand{\Fp}{\mathbb F_p}
+\newtheorem*{scalethm}{Theorem}
 \newcommand{\supplement}{https://github.com/luckyseoul/modular-orbit-comparisons/blob/main/paper/flat-rise-fall-supplement.tex}
+\setlength{\parindent}{1.2em}
+\raggedbottom
 
 \begin{document}
+\begin{center}
 {\LARGE\bfseries Exact margins for flat cyclic rise--fall scores\par}
-{\normalsize Nicholas Perry \hfill December 4, 2026\par}
 \medskip
+{\large Nicholas Perry\par}
+Independent researcher, Council Bluffs, Iowa, USA\\
+ORCID iD\enspace\url{https://orcid.org/0009-0006-4412-4445}\\[3pt]
+December 4, 2026
+\end{center}
 
-Arrange 31 distinct numbers around a circle. For each step $k$, compare every
-number with the one $k$ places ahead. Let $S(k)$ count rises minus falls.
-The largest attainable average over the 15 nonzero square steps modulo 31 is seven~[1, Table~3].
-Two exhaustive searches rule out seven at all 15 steps (19 rises and 12 falls
-at each). At $31^2=961$ one ordering gives margins of magnitude $7$ at steps
-prime to 31 and $217$ at nonzero multiples of 31. The sign is positive when
-the rightmost nonzero base-31 digit of the step is a square modulo 31.
+\noindent Arrange 31 distinct numbers around a circle. For each step $k$,
+compare every number with the one $k$ places ahead, and let $S(k)$ count
+rises minus falls. Over the 15 nonzero square steps modulo 31, the largest
+attainable average is seven. Direct an edge from $i$ to $j$ when $j-i$ is a
+nonzero square modulo 31. In this Paley tournament Goemans and Hall found an
+order with 285 of the 465 edges pointing forward \cite[Table~2]{GH}.
+Chindelevitch and Harutyunyan report that 285 is the maximum \cite[Table~3]{CH}.
+The average is therefore $(2\cdot285-465)/15=7$. Can a single order score
+seven at \emph{every} square step? Two exhaustive searches rule this out at
+31. At $31^2=961$ an explicit order scores seven whenever the step is a
+nonzero square modulo 31, and 217 at steps $31q$ for those same residues $q$.
 
-For a prime $p\equiv3\pmod4$, let $Q$ be the square residues among
-$1,\ldots,p-1$, and $\chi$ the Legendre symbol ($+1$ on $Q$, $-1$ on
-nonsquares). At length $p^m$, $m\ge1$, flat scores have equal positive Fourier
-magnitude at every nonzero frequency and take the form
+\paragraph{The scale criterion.}
+Let $p\equiv3\pmod4$ be prime, $\chi$ its Legendre symbol, $Q$ the nonzero
+squares modulo $p$, and $b=|Q|=(p-1)/2$. For a rank list $x$ of length $N$,
+write $S_x(k)=\sum_{j\bmod N}\operatorname{sgn}(x_{j+k}-x_j)$.
+Call the score \emph{flat} if its discrete Fourier transform has the same
+positive magnitude at every nonzero frequency. At $N=p^m$ the possible
+shapes are
 \[
- S(p^r u)=c\,\epsilon_r p^r\chi(u),\qquad
- 0\le r<m,\quad p\nmid u,\quad \epsilon_r\in\{-1,1\}.
+  S_x(p^r u)=c\,\epsilon_r p^r\chi(u)
+  \qquad(0\le r<m,\ p\nmid u,\ \epsilon_r\in\{-1,1\}),
 \]
-For length-$p$ orders $y$, set $E(y)=\sum_{q\in Q}S_y(q)$,
-$F=\max_y E(y)$ and $b=|Q|=(p-1)/2$.
+where the positive odd integer $c$ is the \emph{scale}. The Fourier
+classification is proved in the \href{\supplement}{supplement, \S2}.
+At prime length, Bednay and Boz\'oki's construction already realizes unit
+margins with any prescribed antisymmetric signs
+\cite[\S2.3, Construction~6 and Proposition~8]{BB}. For an order $y$ of length $p$, put
+$E(y)=\sum_{q\in Q}S_y(q)$ and $F(p)=\max_y E(y)$.
 
-\textbf{Theorem.} Put $L=p^{m-1}$. A positive odd scale $c$ occurs at length $p^m$ exactly
-when $L$ orderings of length $p$, with repetition allowed, have scores summing
-to $Lc\chi$ at every nonzero step. Every choice of signs $\epsilon_r$ then
-occurs, and $c$ persists at all higher powers. Necessarily $bc\le F$.
-Every positive odd $c$ with $bc<F$ occurs from $p^3$ onward.
+\begin{scalethm}
+Put $L=p^{m-1}$, $m\ge1$. A scale $c$ occurs at $p^m$ exactly when
+$L$ orders of length $p$, with repetition allowed, have scores summing
+to $Lc\chi$ at each nonzero step. Then every choice of the signs
+$\epsilon_r$ occurs, and $c$ persists at all higher powers.
+Necessarily $bc\le F(p)$. Every positive odd $c$ with $bc<F(p)$ occurs
+at all powers $p^m$ with $m\ge3$.
+\end{scalethm}
 
-\textit{Proof.} At step $Lu$ the $L$ classes modulo $L$ contribute their
-scores separately. Reversing all ranks gives the opposite sign. Conversely,
-to join $p$ ordered residue classes $C_a$ of odd size $M\ge p$, start with $C_0$.
-For $a=1,\ldots,b$, insert $C_{-a}$ after the first $(M+d\chi(-2a))/2$
-entries of $C_a$ and append the resulting block. For $p\nmid k$, the pairing
-$j\leftrightarrow-j-k$ cancels comparisons between blocks. The block
-containing $\pm k/2$ modulo $p$ contributes $d\chi(k)$. Steps divisible by
-$p$ add the within-class scores. Iterating with $d=c\epsilon_r$ gives the
-criterion and all signs. The cuts fit since each short order has a fall at
-every nonzero step, so $c\le p-2$. Repeating each list $p$ times gives
-persistence. Summing over the square steps gives $bc\le F$.
+\begin{proof}
+At step $Lu$, each of the $L$ classes modulo $L$ contributes the score
+of one short order at $u$. Reversing all ranks changes the sign if needed.
+Conversely, start with these short orders. To join $p$ ordered residue
+classes $C_a$ of size $M\ge p$, take $C_0$ first. For $a=1,\ldots,b$,
+insert $C_{-a}$ after the first $(M+d\chi(-2a))/2$ entries of $C_a$ and
+append this block. Here $d$ is the signed scale wanted at the current level.
+The cuts fit since every nonzero step in a short order has at least one
+fall, giving $c\le p-2$.
 
-The $b$ relabelings $j\mapsto aj$, $a\in Q$, of $y$ have total score $E(y)\chi$.
-Swapping consecutive ranks changes $E$ by two, so a path from a maximizing order to its
-reverse realizes every odd excess from $-F$ to $F$. At $p^3$, take the
-unit-margin order of \href{https://eprints.sztaki.hu/7623/}{Bednay and
-Boz\'oki (2013, \S2.3, Construction~6 and Proposition~8)} and $t=2(p+1)$ batches of
-relabelings. They give $1+tb=p^2$ short orders. The batches can supply any
-even excess from $-tF$ to $tF$. This includes the target $p^2c-1$ since
-$t(F-bc)\ge t>c-1$ whenever $bc<F\le pb$. \hfill$\square$
+For $p\nmid k$, the involution $j\mapsto-j-k$ cancels comparisons between
+different blocks. Within a block the comparison runs from residue $-k/2$
+to $k/2$, giving net score $d\chi(k)$ by the choice of cut. Steps divisible
+by $p$ add the scores within the classes. Joining from the bottom up with
+$d=c\epsilon_r$ at level $r$ gives the stated shape. Repeating each short
+order $p$ times proves persistence. Summing over $Q$ gives $Lbc\le LF(p)$.
 
-\textbf{Dice corollary.} For $p\ge7$ the increasing order has
-$E=\sum_{q\in Q}(p-2q)=p\,h(-p)$ by Dirichlet's formula, where $h(-p)$ is
-the class number of $\mathbb Q(\sqrt{-p})$. In
-\href{https://real.mtak.hu/62873/1/Bozoki-MiskolcMathNotes-2014.pdf\#page=9}{Boz\'oki's
-construction (2014, p.~47)}, $E$ is the win excess over $[p(p-1)/2]^2$ face
-pairs. The favored die wins with probability $\tfrac12+2h(-p)/[p(p-1)^2]$.
+It remains to attain scales strictly below the bound. The $b$ relabelings
+$y^{(a)}_j=y_{aj}$, $a\in Q$, together have score $E(y)\chi$.
+Swapping consecutive ranks changes the excess by two in absolute value, so
+a path from a maximizing order to its reverse realizes every odd excess
+from $-F(p)$ to $F(p)$. At $p^3$, use one unit-margin order with score
+$\chi$ from \cite{BB} and $t=2(p+1)$ batches of $b$ relabelings. These give $1+tb=p^2$ short orders.
+The batches can supply any even excess from $-tF(p)$ to $tF(p)$, including
+$p^2c-1$, since $bc<F(p)\le pb$ gives $t(F(p)-bc)\ge t>c-1$.
+\end{proof}
 
-{\small [1] L.\ Chindelevitch and A.\ Harutyunyan,
-\href{https://arxiv.org/pdf/2607.26690v1\#page=17}{\emph{Tournaments
-determined by three and five voters}} (2026).\par
-\href{\supplement}{\textbf{Supplement.} Full proofs, rank lists and exact searches.}
-AI tools assisted with the mathematics, code and writing.\par}
+At the endpoint $bc=F(p)$, every short order must maximize $E$. Which
+endpoints can be attained at some power of $p$ remains open in general.
+
+\paragraph{Exact odds for Paley dice.}
+Boz\'oki constructed $p$ dice with $D=p(p-1)/2$ faces each for $p\ge7$,
+$p\equiv3\pmod4$. He remarked that a formula for the odds was unknown
+\cite[\S4, p.~47]{B}. His rows are indexed by $(q,t)\in Q\times\mathbb F_p$.
+Within a row, die $i$ shows the least residue of $t+q^{-1}i$ modulo $p$,
+plus a common row offset. Face pairs from different rows cancel in the win
+excess. When $j-i$ is a square, the least residues $a$ of $q^{-1}(j-i)$ run
+through $Q$. For each $a$, die $j$ wins $p-a$ same-row comparisons and loses
+$a$. Its total excess is
+\[
+ \sum_{q\in Q}(p-2q)=-\sum_{a=1}^{p-1}a\chi(a)=p\,h(-p),
+\]
+by Dirichlet's class-number formula \cite[Thm.~1]{MR}, where $h(-p)$
+is the class number of $\mathbb Q(\sqrt{-p})$. There are $D^2$ equally likely
+face pairs, so the favored die wins with probability
+$\tfrac12+\tfrac{2h(-p)}{p(p-1)^2}$. At $p=7$ this is $32/63$.
+
+\smallskip
+\noindent\small The \href{\supplement}{supplement} gives the two searches,
+the scale-$7$ certificate at $961$, and the dice calculation in full.
+AI tools assisted with the mathematics, code and writing.\par
+\normalsize
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BB} D. Bednay and S. Boz\'oki, Constructions for nontransitive dice sets,
+in \emph{Proceedings of the 8th Japanese--Hungarian Symposium on Discrete
+Mathematics and Its Applications} (A. Frank, A. Recski and G. Wiener, eds.),
+BME VIK, Budapest, 2013, pp.~15--23. ISBN 978-963-313-082-7.
+\url{https://eprints.sztaki.hu/7623/}.
+
+\bibitem{B} S. Boz\'oki, Nontransitive dice sets realizing the Paley tournaments
+for solving Sch\"utte's tournament problem, \emph{Miskolc Mathematical Notes}
+\textbf{15} (2014), no.~1, 39--50.
+\url{https://doi.org/10.18514/MMN.2014.659}.
+
+\bibitem{CH} L. Chindelevitch and A. Harutyunyan, \emph{Tournaments determined by
+three and five voters}, preprint, \href{https://arxiv.org/pdf/2607.26690v1}{arXiv:2607.26690v1}
+(2026). \url{https://doi.org/10.48550/arXiv.2607.26690}.
+
+\bibitem{GH} M.~X. Goemans and L.~A. Hall, The strongest facets of the acyclic
+subgraph polytope are unknown, in \emph{Integer Programming and Combinatorial
+Optimization} (W.~H. Cunningham, S.~T. McCormick and M. Queyranne, eds.),
+Lecture Notes in Computer Science, vol.~1084, Springer, Berlin, 1996,
+pp.~415--429. \url{https://doi.org/10.1007/3-540-61310-2_31}.
+
+\bibitem{MR} C. McLeman and C. Rasmussen, Class number formulas via 2-isogenies
+of elliptic curves, \emph{Bulletin of the London Mathematical Society}
+\textbf{44} (2012), no.~6, 1221--1236. \url{https://doi.org/10.1112/blms/bds049}.
+\end{thebibliography}
 \end{document}

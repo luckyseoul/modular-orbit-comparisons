@@ -140,4 +140,4 @@ At $p=31$, scale 7 also meets the bound. The six rank lists and their square mul
 - A related voting problem asks for the fewest rankings that represent a Paley tournament. Our construction prescribes exact margins using all cyclic shifts of one ordering, and Section 5 asks which uniform margins those shifts can give. [Gogoi, preprint](https://doi.org/10.2139/ssrn.6824818)
 - Dirichlet's weighted character sum gives the class-number factor in Section 4. [McLeman and Rasmussen, Theorem 1](https://arxiv.org/pdf/1008.4766)
 
-The [one-page note](paper/flat-rise-fall-scores.tex) gives the scale criterion and the 31-to-961 example. Section 3 of the [supplement](paper/flat-rise-fall-supplement.tex) gives the finite scale table and the prime-to-square certificates at 11, 23 and 31.
+The [short note](paper/flat-rise-fall-scores.tex) gives the scale criterion and the 31-to-961 example. Section 3 of the [supplement](paper/flat-rise-fall-supplement.tex) gives the finite scale table and the prime-to-square certificates at 11, 23 and 31.
