@@ -1,373 +1,82 @@
-\documentclass[11pt,reqno]{amsart}
-\setlength{\textwidth}{6.25in}
-\setlength{\textheight}{9.00in}
-\setlength{\headsep}{17pt}
-\calclayout
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.03in,top=.82in,bottom=.78in]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
 \fi
-\usepackage{amsmath,amssymb,booktabs}
+\usepackage{amsmath,amssymb}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Exact margins for flat cyclic rise-fall scores},
- pdfauthor={Nicholas Perry},pdfsubject={Combinatorics of cyclic rankings and Paley tournaments}}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\Q}{\mathbb Q}
+ pdfauthor={Nicholas Perry},pdfsubject={Cyclic comparisons and Paley tournaments}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.04}
 \newcommand{\Fp}{\mathbb F_p}
-\newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\word}[1]{\texttt{#1}}
-\title[Exact margins for flat cyclic scores]{Exact margins for flat cyclic rise--fall scores}
-\author{Nicholas Perry}
-\date{December 3, 2026}
-\address{Independent researcher, Council Bluffs, Iowa, USA}
+\newcommand{\supplement}{https://github.com/luckyseoul/modular-orbit-comparisons/blob/main/paper/flat-rise-fall-supplement.tex}
+
 \begin{document}
-\begin{abstract}
-A cyclic ordering records a margin at each lag by counting rises minus falls.
-At length $31$ no ordering attains the flat quadratic-character pattern at scale
-$7$, although $7$ is the sharp upper bound. One ordering attains it at length
-$31^2$. For primes $p\equiv3\bmod4$ we characterize the scales at length $p^m$
-by exact sums of $p^{m-1}$ prime-length score vectors. Every positive odd scale strictly below
-the Paley tournament bound occurs for $m\ge3$. We determine all scales for
-the admissible primes through $43$. The same character sum gives exact win
-probabilities for Boz\'oki's Paley dice.
-\end{abstract}
-\maketitle
+{\LARGE\bfseries Exact margins for flat cyclic rise--fall scores\par}
+{\normalsize Nicholas Perry \hfill December 4, 2026\par}
+\medskip
 
-\section{The margin problem}
+Arrange 31 distinct numbers around a circle. For each step $k$, compare every
+number with the one $k$ places ahead. Let $S(k)$ count rises minus falls.
+The largest attainable average over the 15 nonzero square steps modulo 31 is seven~[1, Table~3].
+Two exhaustive searches rule out seven at all 15 steps (19 rises and 12 falls
+at each). At $31^2=961$ one ordering gives margins of magnitude $7$ at steps
+prime to 31 and $217$ at nonzero multiples of 31. The sign is positive when
+the rightmost nonzero base-31 digit of the step is a square modulo 31.
 
-Let $x_j$ be the rank at position $j\in\Z/N\Z$ of a list of $N\ge2$
-distinct entries. Its rise--fall score and our Fourier convention are
+For a prime $p\equiv3\pmod4$, let $Q$ be the square residues among
+$1,\ldots,p-1$, and $\chi$ the Legendre symbol ($+1$ on $Q$, $-1$ on
+nonsquares). At length $p^m$, $m\ge1$, flat scores have equal positive Fourier
+magnitude at every nonzero frequency and take the form
 \[
- S_x(k)=\sum_{j\bmod N}\sgn(x_{j+k}-x_j),\qquad
- \widehat S_x(t)=\sum_{k\bmod N} S_x(k)e^{2\pi i kt/N}.
+ S(p^r u)=c\,\epsilon_r p^r\chi(u),\qquad
+ 0\le r<m,\quad p\nmid u,\quad \epsilon_r\in\{-1,1\}.
 \]
-The score is odd and $S_x(0)=0$. At $k\ne0$, $S_x(k)/N$ is Bandt's
-up--down balance under uniform sampling of the cycle \cite[Sec.~7]{bandt}. Call the score \emph{flat} if $|\widehat S_x(t)|$
-is the same positive number at every $t\ne0$. For instance, the ranks
-$(0,2,4,5,6,3,1)$ give $+1$ at lags $1,2,4$ and $-1$ at $3,5,6$.
+For length-$p$ orders $y$, set $E(y)=\sum_{q\in Q}S_y(q)$,
+$F=\max_y E(y)$ and $b=|Q|=(p-1)/2$.
 
-Flat scores occur only at lengths $N=p^m$, where $p\equiv3\bmod4$ is prime.
-Writing $\chi$ for the Legendre symbol modulo $p$, their possible shapes are
-\begin{equation}\label{e:shape}
- S_x(p^r u)=c\,\epsilon_r p^r\chi(u)
- \quad(0\le r<m,\ p\nmid u),\qquad \epsilon_r\in\{-1,1\}.
-\end{equation}
-The positive odd integer $c$ is the \emph{scale}. The factor $p^r$ matters
-even when $c=1$. At length $31^2$, scale $7$ gives absolute margins $7$
-at unit lags and $217$ at the nonzero multiples of $31$.
+\textbf{Theorem.} Put $L=p^{m-1}$. A positive odd scale $c$ occurs at length $p^m$ exactly
+when $L$ orderings of length $p$, with repetition allowed, have scores summing
+to $Lc\chi$ at every nonzero step. Every choice of signs $\epsilon_r$ then
+occurs, and $c$ persists at all higher powers. Necessarily $bc\le F$.
+Every positive odd $c$ with $bc<F$ occurs from $p^3$ onward.
 
-At prime length, the case $c=1$ already follows from Bednay and Boz\'oki's
-construction for tournaments with rotational symmetry
-\cite[Sec.~2.3, Construction~6 and Proposition~8]{BB}. In fact their
-construction gives an exact one-vote margin for every prescribed odd
-pattern of signs, as we recall below. The question here is which larger
-scales a single ordering realizes when the magnitudes vary as in
-\eqref{e:shape}.
+\textit{Proof.} At step $Lu$ the $L$ classes modulo $L$ contribute their
+scores separately. Reversing all ranks gives the opposite sign. Conversely,
+to join $p$ ordered residue classes $C_a$ of odd size $M\ge p$, start with $C_0$.
+For $a=1,\ldots,b$, insert $C_{-a}$ after the first $(M+d\chi(-2a))/2$
+entries of $C_a$ and append the resulting block. For $p\nmid k$, the pairing
+$j\leftrightarrow-j-k$ cancels comparisons between blocks. The block
+containing $\pm k/2$ modulo $p$ contributes $d\chi(k)$. Steps divisible by
+$p$ add the within-class scores. Iterating with $d=c\epsilon_r$ gives the
+criterion and all signs. The cuts fit since each short order has a fall at
+every nonzero step, so $c\le p-2$. Repeating each list $p$ times gives
+persistence. Summing over the square steps gives $bc\le F$.
 
-Let $Q\subset\Fp^\times$ be the nonzero squares and $b=|Q|=(p-1)/2$.
-The Paley tournament on $\Fp$ directs $i$ to $j$ if $j-i\in Q$. For a
-linear order $\prec$ let $E(\prec)=\sum_{i\prec j}\chi(j-i)$, its number
-of forward edges minus its number of backward edges. Put
-$F(p)=\max_\prec E(\prec)$.
+The $b$ relabelings $j\mapsto aj$, $a\in Q$, of $y$ have total score $E(y)\chi$.
+Swapping consecutive ranks changes $E$ by two, so a path from a maximizing order to its
+reverse realizes every odd excess from $-F$ to $F$. At $p^3$, take the
+unit-margin order of \href{https://eprints.sztaki.hu/7623/}{Bednay and
+Boz\'oki (2013, \S2.3, Construction~6 and Proposition~8)} and $t=2(p+1)$ batches of
+relabelings. They give $1+tb=p^2$ short orders. The batches can supply any
+even excess from $-tF$ to $tF$. This includes the target $p^2c-1$ since
+$t(F-bc)\ge t>c-1$ whenever $bc<F\le pb$. \hfill$\square$
 
-\begin{theorem}[Exact scales]\label{th:scale}
-Fix $p\equiv3\bmod4$, $m\ge1$ and $L=p^{m-1}$. A positive odd $c$ occurs
-in \eqref{e:shape} if and only if there are $L$ rank lists on $\Fp$, with
-repetitions allowed, whose scores sum to $Lc\chi$ at every lag.
-Whenever $c$ occurs, every choice of the signs $\epsilon_r$ occurs, and
-$c$ persists at all higher exponents. Necessarily $bc\le F(p)$. Every
-positive odd $c<F(p)/b$ occurs at every $m\ge3$.
-\end{theorem}
+\textbf{Dice corollary.} For $p\ge7$ the increasing order has
+$E=\sum_{q\in Q}(p-2q)=p\,h(-p)$ by Dirichlet's formula, where $h(-p)$ is
+the class number of $\mathbb Q(\sqrt{-p})$. In
+\href{https://real.mtak.hu/62873/1/Bozoki-MiskolcMathNotes-2014.pdf\#page=9}{Boz\'oki's
+construction (2014, p.~47)}, $E$ is the win excess over $[p(p-1)/2]^2$ face
+pairs. The favored die wins with probability $\tfrac12+2h(-p)/[p(p-1)^2]$.
 
-\section{From prime-length orders to one long order}
-
-\subsection*{The shapes}
-For completeness, let $A$ be an odd rational flat vector of length $N\ge2$.
-All its nonzero-frequency coefficients are purely imaginary and hence equal
-up to sign. Even $N$ is impossible at frequency $N/2$. For any prime $p\mid N$,
-$\alpha_p=\widehat A(N/p)$ lies in $\Q(\zeta_p)$, with
-$\zeta_d=e^{2\pi i/d}$. If a different prime $q$ divides $N$, a cyclotomic
-automorphism conjugates $\zeta_p$ and fixes $\zeta_q$, contradicting
-$\alpha_p=\pm\alpha_q$. Thus $N=p^m$. The action of
-$\sigma_a(\zeta_p)=\zeta_p^a$ on $\alpha_p$ defines a sign character,
-nontrivial at $-1$, so it is $\chi$ and $p\equiv3\bmod4$.
-
-Let $G=\sum_{a\ne0}\chi(a)\zeta_p^a$. The quadratic Gauss sum satisfies
-$\sigma_v(G)=\chi(v)G$ and $|G|^2=p$, so $\alpha_p/G$ is rational.
-One representative coefficient of each order $p^\ell$ equals
-$\pm\alpha_p$, and the others of that order follow by conjugation.
-Conversely the vector $K_\epsilon$ given by the right side of
-\eqref{e:shape} at $c=1$, with $K_\epsilon(0)=0$, has transform
-\[
- \widehat K_\epsilon(p^sv)=p^{m-1}\epsilon_{m-1-s}\chi(v)G
- \qquad(p\nmid v,\ 0\le s<m).
-\]
-Indeed, writing the lag as $p^r(a+pj)$ leaves only $r=m-1-s$.
-At smaller $r$ the geometric sum on $j$ vanishes, and at larger $r$
-the sum on $a$ is $\sum_a\chi(a)=0$. Inversion proves \eqref{e:shape},
-and the margin at a unit lag forces the scale of a score to be an odd
-integer. The equal-magnitude case recovers Baumert's cyclic skew
-difference-set theorem \cite[Thm.~4.15]{baumert}. Residue signs at successive levels
-also occur in generalized cyclotomic sequences \cite{edemskiy,chen}.
-
-\subsection*{The unit-margin predecessor}
-Here is the exact count implicit in Bednay and Boz\'oki's proof \cite{BB}.
-For any odd $N$ and odd sign pattern $\eta$ on the nonzero lags set
-$z_0=0$, $z_j=\eta(j)$ for $j\ne0$, and $w_j=jz_j$ for
-$0\le j<N$. At a nonzero lag $k$, half the sum of the differences of $z$
-is zero by telescoping. A transition between $-1$ and $1$ already
-contributes its sign to that half-sum. The two transitions touching zero
-supply the correction $(z_k-z_{-k})/2=z_k$. Thus the sign count with
-ties is $z_k$. Passing to the distinct $w_j$ breaks the remaining ties.
-The involution $j\mapsto-j-k$ pairs each new comparison within the positive
-level with the opposite comparison within the negative level, since
-$w_{-a}=w_a-N$ for $z_a=1$. Hence $S_w(k)=\eta(k)$. At prime length,
-$\eta=\chi$ gives the unit-scale order used below.
-
-\subsection*{Joining the residue classes}
-On $\Z/(pM)\Z$ prescribe separate orders on
-$C_a=\{a+pt:0\le t<M\}$, where $M$ is odd. Write $x_a$ for their rank
-lists in coordinate $t$. Choose an odd $d$ with $|d|\le M$. Put $C_0$
-first. For each $a=1,\ldots,b$ put one block after the preceding blocks,
-consisting, in order, of
-\[
- \text{the first }h_a\text{ elements of }C_a,\quad C_{-a},\quad
- \text{the rest of }C_a,\qquad h_a=(M+d\chi(-2a))/2.
-\]
-The resulting rank list $x$ satisfies
-\begin{equation}\label{e:join}
- S_x(k)=d\chi(k)\quad(p\nmid k),\qquad
- S_x(pk')=\sum_{a\bmod p}S_{x_a}(k').
-\end{equation}
-For a unit lag, $j\mapsto-j-k$ cancels comparisons between blocks. A
-comparison within a block must begin in residue $-k/2$. For
-$k\equiv-2a\bmod p$ it goes from $C_a$ to $C_{-a}$, giving
-$2h_a-M=d\chi(k)$. Oddness covers the opposite residue. A multiple of
-$p$ preserves each class and shifts its coordinate by $k'$.
-
-\begin{proof}[Proof of Theorem~\ref{th:scale}]
-At lag $Lu$, the $L$ classes modulo $L$ each carry a length-$p$ order,
-and their scores at $u$ add. Reversing all ranks if the deepest sign is
-negative gives the required sum $Lc\chi$. A nonzero shift on $p$ distinct
-ranks has a rise and a fall, so the sum condition also gives $c\le p-2$.
-
-Conversely, place the given lists in those bottom classes, reversing them
-all for the negative deepest sign. Apply \eqref{e:join} upwards using
-$d=c\epsilon_r$ at depth $r$ from the root. Every child size at a join is
-at least $p$. For lag $p^ru$ with $r<m-1$, the first $r$ levels add the
-scores of $p^r$ orders, each contributing $c\epsilon_r\chi(u)$. The deepest
-lags have their prescribed sum. This also covers $m=1$ without a join.
-Repeating the list collection $p$ times proves persistence. The predecessor
-at $p$ therefore supplies every shape at scale one.
-
-For a length-$p$ rank list $y$, grouping edges by their square difference
-gives $E(y)=\sum_{q\in Q}S_y(q)$. The $L$ lists together contribute
-$Lbc\le LF(p)$. Moreover the $b$ relabelings $y^{(a)}_j=y_{aj}$, $a\in Q$,
-have total score $E(y)\chi(u)$ at lag $u$, since $-Q$ consists of the
-nonsquares. Every odd excess from $-F(p)$ to $F(p)$ occurs. Indeed,
-$\binom p2=pb$ is odd, and adjacent transpositions from a maximizing
-order to its reverse change the excess by exactly two in absolute value.
-
-For $m\ge2$ take one unit-scale list and $t=(L-1)/b$ batches of $b$
-relabelings. As $t$ is even, the sum of the $t$ excesses can be any even
-integer between $-tF(p)$ and $tF(p)$. Choosing $Lc-1$ gives the target
-when $t(F(p)-bc)\ge c-1$. If $m\ge3$ and $bc<F(p)$, the gap is at
-least one, $t\ge2(p+1)$, and $c<p$ follows from $F(p)\le pb$.
-\end{proof}
-
-At equality $bc=F(p)$ every contributing length-$p$ order must maximize
-the excess. Whether the margins of $p^{m-1}$ such orders can be balanced
-across all square differences is the remaining endpoint question.
-
-\section{The first changes of scale}
-
-\begin{proposition}\label{th:table}
-Table~\ref{tab:scales} gives all scales for all powers of every admissible
-prime through $43$. Within their respective prime-power families, scales
-$3,5,7$ first occur at $11^2,23^2,31^2$.
-\end{proposition}
-
-\begin{table}[ht]
-\caption{The last row lists scales gained at the square and retained at
-every higher power. A dash means that the prime-length list is complete
-for all exponents.}\label{tab:scales}
-\centering\small
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-$p$ & $3$ & $7$ & $11$ & $19$ & $23$ & $31$ & $43$\\
-\midrule
-$F(p)$ & $1$ & $7$ & $15$ & $43$ & $69$ & $105$ & $183$\\
-Scales at $p$ & $1$ & $1$ & $1$ & $1,3$ & $1,3$ & $1,3,5$ & $1,3,5,7$\\
-Added at $p^2$ & -- & -- & $3$ & -- & $5$ & $7$ & --\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection*{Upper bounds and prime exclusions}
-Writing $\operatorname{MAS}$ for the maximum number of forward arcs,
-$F(p)=2\operatorname{MAS}(P_p)-\binom p2$. Goemans and Hall give the
-values at $11,19,23$ \cite[Table~2]{GH}. The programs recompute $F(p)$
-through $31$. At $43$ we use the external optimum
-$\operatorname{MAS}(P_{43})=543$ \cite[Sec.~7.1]{CH}. Scale $9$ at any
-$43^m$ would require at least $(903+21\cdot9)/2=546$ forward arcs by
-Theorem~\ref{th:scale}. The supplement gives prime-length witnesses for
-every listed scale above one.
-
-Three exclusions remain after applying the upper bound. For every $q\in Q$
-an order at scale $c$ with positive sign must have exactly $(p+c)/2$
-forward and $(p-c)/2$ backward edges of difference $q$. Translation
-and multiplication by a square take the first two vertices of any order
-to $(0,1)$ or $(1,0)$. Search both prefixes. For
-$A\subseteq\Fp\setminus\{0,1\}$ the minimum backward count satisfies
-\[
- B(\varnothing)=0,\quad
- B(A)=\min_{v\in A}\left(B(A\setminus\{v\})+
-              |\{u\in A\setminus\{v\}:v-u\in Q\}|\right),
-\]
-by placing $v$ first. When a vertex is placed, debit its edges to the
-remaining vertices against the individual difference quotas. A branch is
-impossible if any quota is negative or if the total backward quota left
-is smaller than $B$ of the remaining set. Accept only a complete order with
-all quotas zero.
-
-\noindent The search exhausted all three cases. After the subset table was
-built the node counts were $52$ for $(11,3)$, $6{,}466{,}986$ for $(23,5)$,
-and $2{,}522$ for $(31,7)$.
-
-\subsection*{Square certificates}
-At $p=23$ the increasing order has excess $\sum_{q\in Q}(23-2q)=69$.
-Swapping the six adjacent pairs $(0,1),(2,3),\ldots,(10,11)$ lowers it
-to $57$. Two batches of its eleven square relabelings and one unit-scale
-order give $(57+57+1)\chi=23\cdot5\chi$.
-
-For the other squares encode ranks $0,\ldots,9$ by digits and ranks
-$10,\ldots,30$ by \word{A} through \word{U}, in increasing order.
-At $p=11$ the words
-\[
- \word{039674A2815},\quad\word{0457168923A},\quad\word{02A14635978}
-\]
-have excess $15$ each and score sum $9\chi$. Two copies of the triple and
-all five square relabelings of its first word give $(9+9+15)\chi=11\cdot3\chi$.
-
-At $p=31$ use the six words below. For each multiplier $a$ on a row
-include one list $j\mapsto x_{aj\bmod31}$, preserving multiplicity.
-\begin{center}\small
-\begin{tabular}{@{}l@{\qquad}l@{}}
-\toprule
-Ranks in cyclic index order & Square multipliers\\
-\midrule
-\word{0E8OJ1SA5LGUC7NIDR94KFTP62HBQM3} & 4, 5, 14, 16, 19, 19, 20, 25\\
-\word{0GAOK1SC7M3UE94JFRB6LHTP82IDQN5} & 2, 5, 18\\
-\word{0E8PK1GA5MHUC7OJDS94LFTQ62IBRN3} & 8, 9, 16\\
-\word{0E9NJ1SB6LGUP83IDRA5KFTO72HCQM4} & 14, 20, 28\\
-\word{0D9NJ1SA6LFUP83ICRG5KETO72HBQM4} & 1, 1, 2, 4, 7, 7, 8, 9, 10, 10, 18, 25, 28\\
-\word{0I4O5B6GQLR8SE1K9TF2AJ7PDMUH3NC} & 9\\
-\bottomrule
-\end{tabular}
-\end{center}
-There are $31$ lists. For each square lag $q$, summing
-$2\,|\{j:x_{a(j+q)}>x_{aj}\}|-31$ over all rows and multipliers gives
-$217$. Indices in this count are modulo $31$. Oddness supplies the other
-lags. Thus $7=F(31)/15$ is attained at $31^2$. Theorem~\ref{th:scale}
-now gives the higher powers in Table~\ref{tab:scales}.
-
-\subsection*{Computational supplement}
-The accompanying source archive includes the rank lists and the exact
-exclusion search in \texttt{verify\_scales.py} and
-\texttt{verify\_scale\_search.cpp}. It checks all four sign choices at
-$121,529,961$. For Proposition~\ref{th:dice}, \texttt{verify\_orbits.py}
-counts face pairs for all $6{,}871$ pairs of dice at the nine eligible
-primes from $7$ to $67$. It computes $h(-p)$ independently using reduced
-quadratic forms.
-
-\clearpage
-\section{Exact odds for Boz\'oki's Paley dice}
-
-Boz\'oki's 2014 construction has $p$ dice, each with $D=p(p-1)/2$
-equiprobable faces, for primes $p\equiv3\bmod4$, $p\ge7$. He determines
-which die wins more often and remarks that an explicit formula for the
-odds was unknown \cite[Sec.~4, p.~47]{B}. His comparison reduces to precisely the
-square-difference sum used above.
-
-\begin{proposition}\label{th:dice}
-In an independent roll of two distinct dice from this construction,
-the favored die wins with probability
-\[
- \frac12+\frac{2h(-p)}{p(p-1)^2},
-\]
-where $h(-p)$ is the class number of $\Q(\sqrt{-p})$.
-\end{proposition}
-
-\begin{proof}
-Index the $D$ rows by $(q,t)\in Q\times\Fp$. Up to a common offset
-separating each row from the next, die $i$ has entry $[t+q^{-1}i]_p$,
-the least nonnegative residue. For distinct dice $i,j$, face pairs from
-different rows give equally many wins to each die. For a fixed $q$ and
-equal rows, advancing $t$ counts $p-d$ wins for $j$ and $d$ for $i$,
-where $d=[q^{-1}(j-i)]_p$. Summing on $q$ gives the excess of $j$ over $i$:
-\[
- \chi(j-i)\sum_{a\in Q}(p-2a)
- =-\chi(j-i)\sum_{a=1}^{p-1}a\chi(a)
- =p\,h(-p)\chi(j-i).
-\]
-The last equality is Dirichlet's class-number formula \cite[Thm.~1]{MR}.
-The favored die therefore wins $(D^2+p\,h(-p))/2$ of the $D^2$ ordered
-face pairs. At $p=7$ each die has $21$ faces and the win probability is
-$224/441=32/63$.
-\end{proof}
-
-\subsection*{Acknowledgment}
-AI tools assisted with the mathematical exploration, verification code,
-and manuscript preparation.
-
-\begin{thebibliography}{9}
-\bibitem{bandt} C. Bandt,
-\href{https://doi.org/10.1007/s00362-020-01171-7}{Order patterns, their
-variation and change points in financial time series and Brownian motion},
-\emph{Statist. Papers} \textbf{61} (2020), 1565--1588.
-
-\bibitem{baumert} L.~D. Baumert,
-\href{https://doi.org/10.1007/BFb0061260}{\emph{Cyclic Difference Sets}},
-Lecture Notes in Math., vol.~182, Springer, 1971.
-
-\bibitem{BB} D. Bednay and S. Boz\'oki,
-\href{https://eprints.sztaki.hu/7623/}{Constructions for nontransitive dice sets},
-\emph{Proc. 8th Japanese--Hungarian Symposium on Discrete Mathematics and
-Its Applications}, Veszpr\'em, 2013, pp.~15--23.
-
-\bibitem{B} S. Boz\'oki,
-\href{https://doi.org/10.18514/MMN.2014.659}{Nontransitive dice sets realizing
-the Paley tournaments for solving Sch\"utte's tournament problem},
-\emph{Miskolc Math. Notes} \textbf{15} (2014), 39--50. \href{https://real.mtak.hu/87870/1/659.pdf}{Open copy}.
-
-\bibitem{chen} X. Chen and H. Liu,
-\href{https://doi.org/10.3390/math7100950}{Autocorrelation values of generalized
-cyclotomic sequences with period $p^{n+1}$}, \emph{Mathematics} \textbf{7}
-(2019), art.~950.
-
-\bibitem{CH} L. Chindelevitch and A. Harutyunyan,
-\href{https://arxiv.org/pdf/2607.26690v1}{Tournaments determined by three and five
-voters}, preprint, arXiv:2607.26690v1 (2026).
-\href{https://doi.org/10.5281/zenodo.22040443}{Archived code} and
-\href{https://github.com/Leonardini/TournamentsBeyond5Voters/blob/060914e8bd816341a681df5bda0cfcda20a301a9/reports/paley43-five-voters/report.md}{reproduction report}.
-
-\bibitem{edemskiy} V. Edemskiy,
-\href{https://doi.org/10.1007/s10623-010-9474-9}{About computation of the
-linear complexity of generalized cyclotomic sequences with period $p^{n+1}$},
-\emph{Des. Codes Cryptogr.} \textbf{61} (2011), 251--260.
-
-\bibitem{GH} M.~X. Goemans and L.~A. Hall,
-\href{https://math.mit.edu/~goemans/PAPERS/GoemansHall-1996-TheStrongestFacetsOfTheAcyclicSubgraphPolytopeAreUnknown.pdf}{The strongest facets of the acyclic subgraph polytope are unknown},
-\emph{Integer Programming and Combinatorial Optimization}, Lecture Notes in
-Comput. Sci., vol.~1084, Springer, 1996, 415--429.
-
-\bibitem{MR} C. McLeman and C. Rasmussen,
-\href{https://doi.org/10.1112/blms/bds049}{Class number formulas via 2-isogenies
-of elliptic curves}, \emph{Bull. Lond. Math. Soc.} \textbf{44} (2012),
-1221--1236.
-\end{thebibliography}
+{\small [1] L.\ Chindelevitch and A.\ Harutyunyan,
+\href{https://arxiv.org/pdf/2607.26690v1\#page=17}{\emph{Tournaments
+determined by three and five voters}} (2026).\par
+\href{\supplement}{\textbf{Supplement.} Full proofs, rank lists and exact searches.}
+AI tools assisted with the mathematics, code and writing.\par}
 \end{document}

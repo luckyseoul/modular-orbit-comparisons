@@ -8,9 +8,9 @@ Take the powers of four modulo 27 in the order they occur.
 
 Compare each entry with the one three places ahead, wrapping around. Six entries rise and three fall. The margin is $+3$. At every larger power of three the same shift wins by exactly three.
 
-The research note **Exact margins for flat cyclic rise–fall scores** proves why scale 7 is impossible at length 31 and attainable at 961. It gives a prime-power criterion, all scales for admissible primes through 43, and exact odds for Bozóki’s Paley dice. Bednay and Bozóki’s 2013 construction supplies the prime-length unit-margin case. [Note and proofs](paper/flat-rise-fall-scores.tex) · [Bednay and Bozóki, §2.3](https://eprints.sztaki.hu/7623/) · [Bozóki, §4](https://doi.org/10.18514/MMN.2014.659)
+The one-page note **Exact margins for flat cyclic rise–fall scores** gives a criterion for the margins a single cyclic ordering can realize. At length 31 the maximum average over square steps is seven, yet no ordering scores seven on every square step. The pattern first occurs at 961 among powers of 31. The note also gives the exact probability for Bozóki’s Paley dice. [One-page note](paper/flat-rise-fall-scores.tex) · [Full proofs and certificates](paper/flat-rise-fall-supplement.tex) · [Unit-margin predecessor](https://eprints.sztaki.hu/7623/)
 
-Compile the note with `latexmk -pdf -cd paper/flat-rise-fall-scores.tex` or `tectonic paper/flat-rise-fall-scores.tex`.
+Compile the note with `latexmk -pdf -cd paper/flat-rise-fall-scores.tex` or `tectonic paper/flat-rise-fall-scores.tex`. To compile the supplement, use `paper/flat-rise-fall-supplement.tex` in the same command.
 
 ## Powers of four
 
@@ -88,4 +88,4 @@ cc -O3 verify_scale_search_topdown.c -o /tmp/verify_scale_search_topdown
 
 ## Research status
 
-The note’s contribution is the exact scale criterion for a single cyclic ordering, its consequence for all odd scales strictly below the Paley bound from exponent three onward, and the three prime-to-square transitions. The general case of equality with the bound remains open. [Scale theorem and finite results](FLAT.md#5-which-scales-occur)
+The note proves the exact scale criterion for a single cyclic ordering and shows that all positive odd scales strictly below the Paley bound occur from exponent three onward. The supplement gives the three prime-to-square transitions at 11, 23 and 31. The general case of equality with the bound remains open. [Scale theorem and finite results](FLAT.md#5-which-scales-occur)
