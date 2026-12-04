@@ -10,7 +10,7 @@ Compare each entry with the one three places ahead, wrapping around. Six entries
 
 The research note **Exact margins for flat cyclic rise–fall scores** proves why scale 7 is impossible at length 31 and attainable at 961. It gives a prime-power criterion, all scales for admissible primes through 43, and exact odds for Bozóki’s Paley dice. Bednay and Bozóki’s 2013 construction supplies the prime-length unit-margin case. [Note and proofs](paper/flat-rise-fall-scores.tex) · [Bednay and Bozóki, §2.3](https://eprints.sztaki.hu/7623/) · [Bozóki, §4](https://doi.org/10.18514/MMN.2014.659)
 
-Compile the note with `latexmk -pdf paper/flat-rise-fall-scores.tex` or `tectonic paper/flat-rise-fall-scores.tex`.
+Compile the note with `latexmk -pdf -cd paper/flat-rise-fall-scores.tex` or `tectonic paper/flat-rise-fall-scores.tex`.
 
 ## Powers of four
 
@@ -75,6 +75,15 @@ c++ -O3 -std=c++20 verify_scale_search.cpp -o /tmp/verify_scale_search
 /tmp/verify_scale_search 23 3 SAT
 /tmp/verify_scale_search 23 5 UNSAT
 /tmp/verify_scale_search 31 7 UNSAT
+```
+
+An independent C search builds each ranking from the top down and fixes the largest entry at position 0. It needs GCC or Clang, and 1 GiB at length 31.
+
+```sh
+cc -O3 verify_scale_search_topdown.c -o /tmp/verify_scale_search_topdown
+/tmp/verify_scale_search_topdown 23 3 SAT
+/tmp/verify_scale_search_topdown 23 5 UNSAT
+/tmp/verify_scale_search_topdown 31 7 UNSAT
 ```
 
 ## Research status
