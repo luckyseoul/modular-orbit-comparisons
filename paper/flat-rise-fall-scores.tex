@@ -210,11 +210,12 @@ Added at $p^2$ & -- & -- & $3$ & -- & $5$ & $7$ & --\\
 \subsection*{Upper bounds and prime exclusions}
 Writing $\operatorname{MAS}$ for the maximum number of forward arcs,
 $F(p)=2\operatorname{MAS}(P_p)-\binom p2$. Goemans and Hall give the
-values at $11,19,23$ \cite[Table~2]{GH}. The accompanying programs
-recompute $F(p)$ through $31$. At $43$ we use the external optimum
-$\operatorname{MAS}(P_{43})=543$ \cite[Sec.~7.1]{CH}. At the prime
-lengths each listed positive scale above one has an explicit rank list
-in the supplement.
+values at $11,19,23$ \cite[Table~2]{GH}. The programs recompute $F(p)$
+through $31$. At $43$ we use the external optimum
+$\operatorname{MAS}(P_{43})=543$ \cite[Sec.~7.1]{CH}. Scale $9$ at any
+$43^m$ would require at least $(903+21\cdot9)/2=546$ forward arcs by
+Theorem~\ref{th:scale}. The supplement gives prime-length witnesses for
+every listed scale above one.
 
 Three exclusions remain after applying the upper bound. For every $q\in Q$
 an order at scale $c$ with positive sign must have exactly $(p+c)/2$
@@ -341,7 +342,7 @@ Its Applications}, Veszpr\'em, 2013, pp.~15--23.
 \bibitem{B} S. Boz\'oki,
 \href{https://doi.org/10.18514/MMN.2014.659}{Nontransitive dice sets realizing
 the Paley tournaments for solving Sch\"utte's tournament problem},
-\emph{Miskolc Math. Notes} \textbf{15} (2014), 39--50.
+\emph{Miskolc Math. Notes} \textbf{15} (2014), 39--50. \href{https://real.mtak.hu/87870/1/659.pdf}{Open copy}.
 
 \bibitem{chen} X. Chen and H. Liu,
 \href{https://doi.org/10.3390/math7100950}{Autocorrelation values of generalized
@@ -349,8 +350,10 @@ cyclotomic sequences with period $p^{n+1}$}, \emph{Mathematics} \textbf{7}
 (2019), art.~950.
 
 \bibitem{CH} L. Chindelevitch and A. Harutyunyan,
-\href{https://arxiv.org/abs/2607.26690}{Tournaments determined by three and five
-voters}, preprint, arXiv:2607.26690 (2026).
+\href{https://arxiv.org/pdf/2607.26690v1}{Tournaments determined by three and five
+voters}, preprint, arXiv:2607.26690v1 (2026).
+\href{https://doi.org/10.5281/zenodo.22040443}{Archived code} and
+\href{https://github.com/Leonardini/TournamentsBeyond5Voters/blob/060914e8bd816341a681df5bda0cfcda20a301a9/reports/paley43-five-voters/report.md}{reproduction report}.
 
 \bibitem{edemskiy} V. Edemskiy,
 \href{https://doi.org/10.1007/s10623-010-9474-9}{About computation of the
