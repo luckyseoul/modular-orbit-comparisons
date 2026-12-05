@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Draw the README figures from the repository's own data.
 
-Run from anywhere with `python3 figures/make_figures.py`. Each figure is written twice,
-as `<name>-light.svg` and `<name>-dark.svg`, and every number drawn is recomputed and
-checked here before it is drawn.
+Run from anywhere with `python3 figures/make_figures.py`. Each figure is one SVG file that
+holds a light and a dark drawing and shows the one matching the reader's color scheme.
+Every number drawn is recomputed and checked here before it is drawn.
 """
 
 import math
+import re
 import runpy
 from bisect import bisect_left
 from fractions import Fraction
@@ -64,11 +65,23 @@ def heading(t, title, subtitle):
 
 
 def document(width, height, t, title, desc, body):
+    """Return the drawing for one color scheme; main() puts both schemes in one file."""
+    card = (f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" '
+            f'fill="{t["surface"]}" stroke="{t["border"]}"/>')
+    return width, height, title, desc, "\n".join([card] + body)
+
+
+def combine(light, dark):
+    width, height, title, desc, light_body = light
+    assert dark[:4] == light[:4]
+    dark_body = re.sub(r'id="([\w-]+)"', r'id="\1-dark"', dark[4])
+    dark_body = re.sub(r'url\(#([\w-]+)\)', r'url(#\1-dark)', dark_body)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc" font-family="{FONT}">\n'
             f'<title id="title">{esc(title)}</title>\n<desc id="desc">{esc(desc)}</desc>\n'
-            f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" '
-            f'fill="{t["surface"]}" stroke="{t["border"]}"/>\n' + "\n".join(body) + "\n</svg>\n")
+            '<style>.dark{display:none}@media (prefers-color-scheme:dark){.light{display:none}'
+            '.dark{display:inline}}</style>\n'
+            f'<g class="light">\n{light_body}\n</g>\n<g class="dark">\n{dark_body}\n</g>\n</svg>\n')
 
 
 def arrow_marker(name, color):
@@ -368,9 +381,8 @@ FIGURES = {
 
 def main():
     for name, draw in FIGURES.items():
-        for mode, theme in THEMES.items():
-            (HERE / f"{name}-{mode}.svg").write_text(draw(theme), encoding="utf-8")
-        print(f"wrote figures/{name}-light.svg and figures/{name}-dark.svg")
+        (HERE / f"{name}.svg").write_text(combine(draw(THEMES["light"]), draw(THEMES["dark"])), encoding="utf-8")
+        print(f"wrote figures/{name}.svg")
 
 
 if __name__ == "__main__":
