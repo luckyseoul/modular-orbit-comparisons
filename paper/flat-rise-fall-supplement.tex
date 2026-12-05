@@ -31,7 +31,7 @@
 \title[Supplementary proofs for flat cyclic scores]{Supplementary proofs for flat cyclic rise--fall scores}
 \author{Nicholas Perry}
 \thanks{ORCID iD\enspace\url{https://orcid.org/0009-0006-4412-4445}.}
-\date{December 4, 2026}
+\date{December 5, 2026}
 \address{Independent researcher, Council Bluffs, Iowa, USA}
 \begin{document}
 \raggedbottom
@@ -197,8 +197,10 @@ across all square differences is the remaining endpoint question.
 
 \begin{proposition}\label{th:table}
 Table~\ref{tab:scales} gives all scales for all powers of every admissible
-prime through $43$. Within their respective prime-power families, scales
-$3,5,7$ first occur at $11^2,23^2,31^2$.
+prime through $43$. At $p=43$ the exclusion of scales $c\ge9$ needs only
+$\operatorname{MAS}(P_{43})\le545$, which follows from the optimum $543$
+reported in the preprint \cite{CH}. Within their respective prime-power
+families, scales $3,5,7$ first occur at $11^2,23^2,31^2$.
 \end{proposition}
 
 \begin{table}[ht]
@@ -223,7 +225,7 @@ Writing $\operatorname{MAS}$ for the maximum number of forward arcs,
 $F(p)=2\operatorname{MAS}(P_p)-\binom p2$. Goemans and Hall give the
 values at $11,19,23$ \cite[Table~2]{GH}. The programs recompute $F(p)$
 through $31$. At $43$ we use the external optimum
-$\operatorname{MAS}(P_{43})=543$ \cite[Sec.~7.1 and Table~3]{CH}. Scale $9$ at any
+$\operatorname{MAS}(P_{43})=543$ \cite[Sec.~7.1, Table~3 and App.~E]{CH}. Scale $9$ at any
 $43^m$ would require at least $(903+21\cdot9)/2=546$ forward arcs by
 Theorem~\ref{th:scale}. The rank lists in \nolinkurl{verify_scales.py} witness
 every listed scale above one at prime length.
@@ -365,7 +367,7 @@ cyclotomic sequences with period $p^{n+1}$, \emph{Mathematics} \textbf{7}
 (2019), no.~10, article 950. \url{https://doi.org/10.3390/math7100950}.
 
 \bibitem{CH} L. Chindelevitch and A. Harutyunyan, \emph{Tournaments determined by
-three and five voters}, preprint, \href{https://arxiv.org/pdf/2607.26690v1}{arXiv:2607.26690v1}
+three and five voters}, preprint, \href{https://arxiv.org/pdf/2607.26690v2}{arXiv:2607.26690v2}
 (2026). \url{https://doi.org/10.48550/arXiv.2607.26690}.
 Verification software, \url{https://doi.org/10.5281/zenodo.22040443}.
 \href{https://github.com/Leonardini/TournamentsBeyond5Voters/blob/060914e8bd816341a681df5bda0cfcda20a301a9/reports/paley43-five-voters/report.md}{Reproduction report for $P_{43}$}.

@@ -18,7 +18,6 @@
 \hypersetup{pdftitle={Exact margins for flat cyclic rise-fall scores},
  pdfauthor={Nicholas Perry},pdfsubject={Cyclic comparisons and Paley tournaments}}
 \newtheorem*{scalethm}{Theorem}
-\newcommand{\supplement}{https://github.com/luckyseoul/modular-orbit-comparisons/blob/main/paper/flat-rise-fall-supplement.pdf}
 \setlength{\parindent}{1.2em}
 \raggedbottom
 
@@ -29,7 +28,7 @@
 {\large Nicholas Perry\par}
 Independent researcher, Council Bluffs, Iowa, USA\\
 ORCID iD\enspace\url{https://orcid.org/0009-0006-4412-4445}\\[3pt]
-December 4, 2026
+December 5, 2026
 \end{center}
 
 \noindent Arrange 31 distinct numbers around a circle. For each step $k$,
@@ -37,7 +36,8 @@ compare every number with the one $k$ places ahead, and let $S(k)$ count
 rises minus falls. The Paley tournament directs $i$ to $j$ when $j-i$ is a
 nonzero square modulo 31. Goemans and Hall found an order with 285 of its
 465 edges pointing forward \cite[Table~2]{GH}.
-Chindelevitch and Harutyunyan report that 285 is the maximum \cite[Table~3]{CH}.
+Chindelevitch and Harutyunyan report that 285 is the maximum \cite[Table~3]{CH},
+and both searches below confirm it.
 The largest average over the 15 square steps is therefore $(2\cdot285-465)/15=7$.
 \smallskip
 
@@ -59,7 +59,7 @@ shapes are
   \qquad(0\le r<m,\ p\nmid u,\ \epsilon_r\in\{-1,1\}),
 \]
 where the positive odd integer $c$ is the \emph{scale}. The Fourier
-classification is proved in the \href{\supplement}{supplement, \S2}.
+classification is proved in \S2 of the supplement published with this note.
 At prime length, Bednay and Boz\'oki's construction already realizes unit
 margins with any prescribed antisymmetric signs
 \cite[\S2.3, Construction~6 and Proposition~8]{BB}. For an order $y$ of length $p$, put
@@ -83,7 +83,7 @@ Conversely, start with these short orders. To join $p$ ordered residue
 classes $C_a$ of size $M\ge p$, take $C_0$ first. For $a=1,\ldots,b$,
 insert $C_{-a}$ after the first $(M+d\chi(-2a))/2$ entries of $C_a$ and
 append this block. Here $d$ is the signed scale wanted at the current level.
-The cuts fit since every nonzero step in a short order has at least one
+The cuts fit since every nonzero step in a short order has a rise and a
 fall, giving $c\le p-2$.
 
 For $p\nmid k$, the involution $j\mapsto-j-k$ cancels comparisons between
@@ -116,7 +116,7 @@ excess. When $j-i$ is a square, the least residues $a$ of $q^{-1}(j-i)$ run
 through $Q$. For each $a$, die $j$ wins $p-a$ same-row comparisons and loses
 $a$. Its total excess is
 \[
- \sum_{q\in Q}(p-2q)=-\sum_{a=1}^{p-1}a\chi(a)=p\,h(-p),
+ \sum_{a\in Q}(p-2a)=-\sum_{a=1}^{p-1}a\chi(a)=p\,h(-p),
 \]
 by Dirichlet's class-number formula \cite[Thm.~1]{MR}, where $h(-p)$
 is the class number of $\mathbb Q(\sqrt{-p})$. There are $D^2$ equally likely face pairs, giving
@@ -128,7 +128,7 @@ is the class number of $\mathbb Q(\sqrt{-p})$. There are $D^2$ equally likely fa
 \end{resultbox}
 
 \smallskip
-\noindent\small The \href{\supplement}{supplement} gives the two searches,
+\noindent\small The supplement gives the two searches,
 the scale-$7$ certificate at $961$, and the dice calculation in full.
 AI tools assisted with the mathematics, code and writing.\par
 \normalsize
@@ -148,7 +148,7 @@ for solving Sch\"utte's tournament problem, \emph{Miskolc Mathematical Notes}
 \url{https://doi.org/10.18514/MMN.2014.659}.
 
 \bibitem{CH} L. Chindelevitch and A. Harutyunyan, \emph{Tournaments determined by
-three and five voters}, preprint, \href{https://arxiv.org/pdf/2607.26690v1}{arXiv:2607.26690v1}
+three and five voters}, preprint, \href{https://arxiv.org/pdf/2607.26690v2}{arXiv:2607.26690v2}
 (2026). \url{https://doi.org/10.48550/arXiv.2607.26690}.
 
 \bibitem{GH} M.~X. Goemans and L.~A. Hall, The strongest facets of the acyclic
