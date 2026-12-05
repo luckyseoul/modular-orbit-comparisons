@@ -9,6 +9,13 @@
   \usepackage{lmodern}
 \fi
 \usepackage{amsmath,amssymb,booktabs}
+\usepackage{xcolor,mdframed}
+\definecolor{resultink}{HTML}{245760}
+\newmdenv[
+  linecolor=resultink, backgroundcolor=resultink!6, linewidth=.7pt,
+  innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=5pt, innerbottommargin=5pt,
+  skipabove=6pt, skipbelow=6pt, nobreak=true
+]{resultbox}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 \hypersetup{pdftitle={Supplementary proofs for flat cyclic rise-fall scores},
@@ -27,6 +34,7 @@
 \date{December 4, 2026}
 \address{Independent researcher, Council Bluffs, Iowa, USA}
 \begin{document}
+\raggedbottom
 \begin{abstract}
 These proofs accompany \emph{Exact margins for flat cyclic rise--fall scores}.
 Section~2 derives the flat score shapes and gives the construction at prime
@@ -74,6 +82,7 @@ linear order $\prec$ let $E(\prec)=\sum_{i\prec j}\chi(j-i)$, its number
 of forward edges minus its number of backward edges. Put
 $F(p)=\max_\prec E(\prec)$.
 
+\begin{resultbox}
 \begin{theorem}[Exact scales]\label{th:scale}
 Fix $p\equiv3\bmod4$, $m\ge1$ and $L=p^{m-1}$. A positive odd $c$ occurs
 in \eqref{e:shape} if and only if there are $L$ rank lists on $\Fp$, with
@@ -82,6 +91,7 @@ Whenever $c$ occurs, every choice of the signs $\epsilon_r$ occurs, and
 $c$ persists at all higher exponents. Necessarily $bc\le F(p)$. Every
 positive odd $c<F(p)/b$ occurs at every $m\ge3$.
 \end{theorem}
+\end{resultbox}
 
 \section{From prime-length orders to one long order}
 
@@ -202,7 +212,8 @@ $p$ & $3$ & $7$ & $11$ & $19$ & $23$ & $31$ & $43$\\
 \midrule
 $F(p)$ & $1$ & $7$ & $15$ & $43$ & $69$ & $105$ & $183$\\
 Scales at $p$ & $1$ & $1$ & $1$ & $1,3$ & $1,3$ & $1,3,5$ & $1,3,5,7$\\
-Added at $p^2$ & -- & -- & $3$ & -- & $5$ & $7$ & --\\
+Added at $p^2$ & -- & -- & \textcolor{resultink}{$\mathbf{3}$} & --
+  & \textcolor{resultink}{$\mathbf{5}$} & \textcolor{resultink}{$\mathbf{7}$} & --\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -285,7 +296,6 @@ counts face pairs for all $6{,}871$ pairs of dice at the nine eligible
 primes from $7$ to $67$. It computes $h(-p)$ independently using reduced
 quadratic forms.
 
-\clearpage
 \section{Exact odds for Boz\'oki's Paley dice}
 
 Boz\'oki's 2014 construction has $p$ dice, each with $D=p(p-1)/2$
@@ -294,6 +304,7 @@ which die wins more often and remarks that an explicit formula for the
 odds was unknown \cite[Sec.~4, p.~47]{B}. His comparison reduces to precisely the
 square-difference sum used above.
 
+\begin{resultbox}
 \begin{proposition}\label{th:dice}
 In an independent roll of two distinct dice from this construction,
 the favored die wins with probability
@@ -302,7 +313,9 @@ the favored die wins with probability
 \]
 where $h(-p)$ is the class number of $\Q(\sqrt{-p})$.
 \end{proposition}
+\end{resultbox}
 
+\begin{samepage}
 \begin{proof}
 Index the $D$ rows by $(q,t)\in Q\times\Fp$. Up to a common offset
 separating each row from the next, die $i$ has entry $[t+q^{-1}i]_p$,
@@ -320,6 +333,7 @@ The favored die therefore wins $(D^2+p\,h(-p))/2$ of the $D^2$ ordered
 face pairs. At $p=7$ each die has $21$ faces and the win probability is
 $224/441=32/63$.
 \end{proof}
+\end{samepage}
 
 \subsection*{Acknowledgment}
 AI tools assisted with the mathematical exploration, verification code,

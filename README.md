@@ -8,7 +8,7 @@ Take the powers of four modulo 27 in the order they occur.
 
 Compare each entry with the one three places ahead, wrapping around. Six entries rise and three fall. The margin is $+3$. At every larger power of three the same shift wins by exactly three.
 
-The short note **Exact margins for flat cyclic rise–fall scores** gives a criterion for the margins a single cyclic ordering can realize. At length 31 the maximum average over square steps is seven, yet no ordering scores seven on every square step. The pattern first occurs at 961 among powers of 31. The note also gives the exact probability for Bozóki’s Paley dice. [Research note](paper/flat-rise-fall-scores.tex) · [Full proofs and certificates](paper/flat-rise-fall-supplement.tex) · [Unit-margin predecessor](https://eprints.sztaki.hu/7623/)
+The short note **Exact margins for flat cyclic rise–fall scores** gives a criterion for the margins a single cyclic ordering can realize. At length 31 the maximum average over square steps is seven, yet no ordering scores seven on every square step. The pattern first occurs at 961 among powers of 31. The note also gives the exact probability for Bozóki’s Paley dice. [Read the two-page note (PDF)](paper/flat-rise-fall-scores.pdf) · [Full proofs and certificates (PDF)](paper/flat-rise-fall-supplement.pdf) · [Unit-margin predecessor](https://eprints.sztaki.hu/7623/)
 
 Compile the note with `latexmk -pdf -cd paper/flat-rise-fall-scores.tex` or `tectonic paper/flat-rise-fall-scores.tex`. To compile the supplement, use `paper/flat-rise-fall-supplement.tex` in the same command.
 

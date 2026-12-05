@@ -1,17 +1,24 @@
 \documentclass[12pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=.94in,vmargin=.86in]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage{lmodern}
 \fi
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,mdframed}
+\definecolor{resultink}{HTML}{245760}
+\newmdenv[
+  linecolor=resultink, backgroundcolor=resultink!6, linewidth=.7pt,
+  innerleftmargin=8pt, innerrightmargin=8pt, innertopmargin=5pt, innerbottommargin=5pt,
+  skipabove=6pt, skipbelow=6pt, nobreak=true
+]{resultbox}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 \hypersetup{pdftitle={Exact margins for flat cyclic rise-fall scores},
  pdfauthor={Nicholas Perry},pdfsubject={Cyclic comparisons and Paley tournaments}}
 \newtheorem*{scalethm}{Theorem}
-\newcommand{\supplement}{https://github.com/luckyseoul/modular-orbit-comparisons/blob/main/paper/flat-rise-fall-supplement.tex}
+\newcommand{\supplement}{https://github.com/luckyseoul/modular-orbit-comparisons/blob/main/paper/flat-rise-fall-supplement.pdf}
 \setlength{\parindent}{1.2em}
 \raggedbottom
 
@@ -27,15 +34,18 @@ December 4, 2026
 
 \noindent Arrange 31 distinct numbers around a circle. For each step $k$,
 compare every number with the one $k$ places ahead, and let $S(k)$ count
-rises minus falls. Over the 15 nonzero square steps modulo 31, the largest
-attainable average is seven. Direct an edge from $i$ to $j$ when $j-i$ is a
-nonzero square modulo 31. In this Paley tournament Goemans and Hall found an
-order with 285 of the 465 edges pointing forward \cite[Table~2]{GH}.
+rises minus falls. The Paley tournament directs $i$ to $j$ when $j-i$ is a
+nonzero square modulo 31. Goemans and Hall found an order with 285 of its
+465 edges pointing forward \cite[Table~2]{GH}.
 Chindelevitch and Harutyunyan report that 285 is the maximum \cite[Table~3]{CH}.
-The average is therefore $(2\cdot285-465)/15=7$. Can a single order score
-seven at \emph{every} square step? Two exhaustive searches rule this out at
-31. At $31^2=961$ an explicit order scores seven whenever the step is a
-nonzero square modulo 31, and 217 at steps $31q$ for those same residues $q$.
+The largest average over the 15 square steps is therefore $(2\cdot285-465)/15=7$.
+\smallskip
+
+\noindent\textcolor{resultink}{\textbf{At length 31}}, two exhaustive searches show
+that \textbf{no order} scores seven at all 15 square steps.\\
+\textcolor{resultink}{\textbf{At length \boldmath$31^2=961$}}, one order scores
+$\mathbf{7}$ at every step congruent to a nonzero square $q$ modulo 31, and $\mathbf{217}$
+at every step $31q$.
 
 \paragraph{The scale criterion.}
 Let $p\equiv3\pmod4$ be prime, $\chi$ its Legendre symbol, $Q$ the nonzero
@@ -55,6 +65,7 @@ margins with any prescribed antisymmetric signs
 \cite[\S2.3, Construction~6 and Proposition~8]{BB}. For an order $y$ of length $p$, put
 $E(y)=\sum_{q\in Q}S_y(q)$ and $F(p)=\max_y E(y)$.
 
+\begin{resultbox}
 \begin{scalethm}
 Put $L=p^{m-1}$, $m\ge1$. A scale $c$ occurs at $p^m$ exactly when
 $L$ orders of length $p$, with repetition allowed, have scores summing
@@ -63,6 +74,7 @@ $\epsilon_r$ occurs, and $c$ persists at all higher powers.
 Necessarily $bc\le F(p)$. Every positive odd $c$ with $bc<F(p)$ occurs
 at all powers $p^m$ with $m\ge3$.
 \end{scalethm}
+\end{resultbox}
 
 \begin{proof}
 At step $Lu$, each of the $L$ classes modulo $L$ contributes the score
@@ -107,9 +119,13 @@ $a$. Its total excess is
  \sum_{q\in Q}(p-2q)=-\sum_{a=1}^{p-1}a\chi(a)=p\,h(-p),
 \]
 by Dirichlet's class-number formula \cite[Thm.~1]{MR}, where $h(-p)$
-is the class number of $\mathbb Q(\sqrt{-p})$. There are $D^2$ equally likely
-face pairs, so the favored die wins with probability
-$\tfrac12+\tfrac{2h(-p)}{p(p-1)^2}$. At $p=7$ this is $32/63$.
+is the class number of $\mathbb Q(\sqrt{-p})$. There are $D^2$ equally likely face pairs, giving
+\begin{resultbox}
+\centering
+\(\displaystyle
+ \Pr(\text{favored die wins})=\frac12+\frac{2h(-p)}{p(p-1)^2}.
+\)\qquad At \(p=7\) this is \(\dfrac{32}{63}\).
+\end{resultbox}
 
 \smallskip
 \noindent\small The \href{\supplement}{supplement} gives the two searches,
@@ -118,7 +134,8 @@ AI tools assisted with the mathematics, code and writing.\par
 \normalsize
 
 \begin{thebibliography}{9}
-\small
+\footnotesize
+\setlength{\itemsep}{3pt}
 \bibitem{BB} D. Bednay and S. Boz\'oki, Constructions for nontransitive dice sets,
 in \emph{Proceedings of the 8th Japanese--Hungarian Symposium on Discrete
 Mathematics and Its Applications} (A. Frank, A. Recski and G. Wiener, eds.),
